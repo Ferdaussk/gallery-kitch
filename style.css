@@ -1,0 +1,27 @@
+/*
+Theme Name: GalleryKitch
+Theme URI: https://gallerykitch.com/gallerykitch
+Author: GalleryKitch
+Author URI: https://gallerykitch.com
+Description: Modern, clean, and fast eCommerce WordPress theme with Elementor and WooCommerce support
+Version: 1.0.0
+License: GPL v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: gallerykitch
+Requires at least: 5.7
+Tested up to: 6.3
+Requires PHP: 7.4
+Requires Plugins: elementor, woocommerce
+Tags: e-commerce, two-columns, right-sidebar, custom-background, custom-colors
+*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+    background: #f8f7f4;
+    overflow-x: hidden;
+}
