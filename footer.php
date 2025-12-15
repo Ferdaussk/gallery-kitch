@@ -23,10 +23,10 @@
             <div class="gallery-kitch-footer-column">
                 <h4>Quick Links</h4>
                 <ul>
-                    <li><a href="#menu" onclick="galleryKitchSmoothScroll('menu')">Our Menu</a></li>
-                    <li><a href="#about" onclick="galleryKitchSmoothScroll('about')">About Us</a></li>
-                    <li><a href="#" onclick="galleryKitchOpenReservationModal()">Reservations</a></li>
-                    <li><a href="#events" onclick="galleryKitchSmoothScroll('events')">Events</a></li>
+                    <li><a href="#menu">Our Menu</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#">Reservations</a></li>
+                    <li><a href="#events">Events</a></li>
                 </ul>
             </div>
             <div class="gallery-kitch-footer-column">

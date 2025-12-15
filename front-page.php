@@ -89,7 +89,7 @@ get_header();
                                 <div class="gallery-kitch-badge-container">
                                     <span class="gallery-kitch-menu-badge gallery-kitch-badge-deal">HOT SALE</span>
                                 </div>
-                                <div class="gallery-kitch-menu-title"><?php the_title(); ?></div>
+                                <div class="gallery-kitch-menu-title"><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></div>
                                 <div class="gallery-kitch-menu-price">
                                     <?php if ( $product->is_on_sale() ) : ?>
                                         <?php echo wc_price( $product->get_sale_price() ); ?>
@@ -166,14 +166,13 @@ get_header();
 
 
     <!-- Cart Sidebar -->
-    <div class="gallery-kitch-cart-overlay" onclick="galleryKitchCloseCart()"></div>
+    <!-- <div class="gallery-kitch-cart-overlay" onclick="galleryKitchCloseCart()"></div>
     <div class="gallery-kitch-cart-sidebar" id="galleryKitchCartSidebar">
         <div class="gallery-kitch-cart-header">
             <h3>Your Cart (<span id="galleryKitchCartCount">0</span>)</h3>
             <button class="gallery-kitch-close-cart" onclick="galleryKitchCloseCart()">×</button>
         </div>
         <div class="gallery-kitch-cart-items" id="galleryKitchCartItems">
-            <!-- Cart items will be added here -->
             <div class="gallery-kitch-empty-cart" id="galleryKitchEmptyCart">
                 <p style="text-align: center; color: #666; padding: 40px 20px;">
                     Your cart is empty. Add some delicious items from our menu!
@@ -195,80 +194,8 @@ get_header();
             </div>
             <button class="gallery-kitch-checkout-btn" onclick="galleryKitchCheckout()">Proceed to Checkout</button>
         </div>
-    </div>
+    </div> -->
 
-    <!-- Reservation Modal -->
-    <div class="gallery-kitch-reservation-modal" id="galleryKitchReservationModal">
-        <div class="gallery-kitch-modal-content">
-            <div class="gallery-kitch-modal-header">
-                <h3>Reserve Your Table</h3>
-                <p>Book an unforgettable dining experience</p>
-            </div>
-            <div class="gallery-kitch-modal-body">
-                <form id="galleryKitchReservationForm">
-                    <div class="gallery-kitch-form-group">
-                        <label for="galleryKitchName">Full Name</label>
-                        <input type="text" id="galleryKitchName" class="gallery-kitch-form-control" required>
-                        <div class="gallery-kitch-error-message" id="galleryKitchNameError"></div>
-                    </div>
-                    <div class="gallery-kitch-form-group">
-                        <label for="galleryKitchEmail">Email Address</label>
-                        <input type="email" id="galleryKitchEmail" class="gallery-kitch-form-control" required>
-                        <div class="gallery-kitch-error-message" id="galleryKitchEmailError"></div>
-                    </div>
-                    <div class="gallery-kitch-form-group">
-                        <label for="galleryKitchPhone">Phone Number</label>
-                        <input type="tel" id="galleryKitchPhone" class="gallery-kitch-form-control" required>
-                        <div class="gallery-kitch-error-message" id="galleryKitchPhoneError"></div>
-                    </div>
-                    <div class="gallery-kitch-form-group">
-                        <label for="galleryKitchDate">Date</label>
-                        <input type="date" id="galleryKitchDate" class="gallery-kitch-form-control" required>
-                        <div class="gallery-kitch-error-message" id="galleryKitchDateError"></div>
-                    </div>
-                    <div class="gallery-kitch-form-group">
-                        <label for="galleryKitchTime">Time</label>
-                        <select id="galleryKitchTime" class="gallery-kitch-form-control" required>
-                            <option value="">Select Time</option>
-                            <option value="17:00">5:00 PM</option>
-                            <option value="17:30">5:30 PM</option>
-                            <option value="18:00">6:00 PM</option>
-                            <option value="18:30">6:30 PM</option>
-                            <option value="19:00">7:00 PM</option>
-                            <option value="19:30">7:30 PM</option>
-                            <option value="20:00">8:00 PM</option>
-                            <option value="20:30">8:30 PM</option>
-                            <option value="21:00">9:00 PM</option>
-                        </select>
-                        <div class="gallery-kitch-error-message" id="galleryKitchTimeError"></div>
-                    </div>
-                    <div class="gallery-kitch-form-group">
-                        <label for="galleryKitchGuests">Number of Guests</label>
-                        <select id="galleryKitchGuests" class="gallery-kitch-form-control" required>
-                            <option value="">Select Number</option>
-                            <option value="1">1 Person</option>
-                            <option value="2">2 People</option>
-                            <option value="3">3 People</option>
-                            <option value="4">4 People</option>
-                            <option value="5">5 People</option>
-                            <option value="6">6 People</option>
-                            <option value="7">7 People</option>
-                            <option value="8">8+ People</option>
-                        </select>
-                        <div class="gallery-kitch-error-message" id="galleryKitchGuestsError"></div>
-                    </div>
-                    <div class="gallery-kitch-form-group">
-                        <label for="galleryKitchSpecialRequests">Special Requests (Optional)</label>
-                        <textarea id="galleryKitchSpecialRequests" class="gallery-kitch-form-control" rows="3"></textarea>
-                    </div>
-                    <div class="gallery-kitch-modal-actions">
-                        <button type="button" class="gallery-kitch-btn-cancel" onclick="galleryKitchCloseReservationModal()">Cancel</button>
-                        <button type="submit" class="gallery-kitch-btn-submit">Book Reservation</button>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </div>
     <?php
 
 get_footer();

@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Filter Sidebar</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: #f8f7f4;
+            padding: 20px;
+        }
+
+        .gallery-kitch-container {
+            display: flex;
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Sidebar Styles */
+        .gallery-kitch-sidebar {
+            width: 280px;
+            background: #fff;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            height: fit-content;
+            position: sticky;
+            top: 20px;
+        }
+
+        .gallery-kitch-filter-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid #e5e5e5;
+        }
+
+        .gallery-kitch-filter-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1a1a1a;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .gallery-kitch-filter-icon {
+            font-size: 18px;
+        }
+
+        .gallery-kitch-reset-btn {
+            background: none;
+            border: none;
+            color: #2c5f2d;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: color 0.2s;
+        }
+
+        .gallery-kitch-reset-btn:hover {
+            color: #8b4513;
+        }
+
+        /* Filter Section */
+        .gallery-kitch-filter-section {
+            margin-bottom: 28px;
+        }
+
+        .gallery-kitch-filter-section-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 16px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Price Range */
+        .gallery-kitch-price-range {
+            padding: 4px 0;
+        }
+
+        .gallery-kitch-price-inputs {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .gallery-kitch-price-input-wrapper {
+            flex: 1;
+        }
+
+        .gallery-kitch-price-label {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 6px;
+            display: block;
+            font-weight: 500;
+        }
+
+        .gallery-kitch-price-input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #e5e5e5;
+            border-radius: 6px;
+            font-size: 14px;
+            color: #1a1a1a;
+            transition: all 0.2s;
+        }
+
+        .gallery-kitch-price-input:focus {
+            outline: none;
+            border-color: #2c5f2d;
+            box-shadow: 0 0 0 3px rgba(44, 95, 45, 0.1);
+        }
+
+        .gallery-kitch-price-slider {
+            margin: 20px 0 12px;
+        }
+
+        .gallery-kitch-slider {
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(to right, #2c5f2d 0%, #2c5f2d 50%, #e5e5e5 50%, #e5e5e5 100%);
+            border-radius: 3px;
+            outline: none;
+            -webkit-appearance: none;
+            cursor: pointer;
+        }
+
+        .gallery-kitch-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            background: #2c5f2d;
+            border: 3px solid #fff;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+            transition: all 0.2s;
+        }
+
+        .gallery-kitch-slider::-webkit-slider-thumb:hover {
+            background: #8b4513;
+            transform: scale(1.1);
+        }
+
+        .gallery-kitch-slider::-moz-range-thumb {
+            width: 18px;
+            height: 18px;
+            background: #2c5f2d;
+            border: 3px solid #fff;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+            transition: all 0.2s;
+        }
+
+        .gallery-kitch-price-display {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            color: #666;
+            font-weight: 500;
+        }
+
+        .gallery-kitch-price-value {
+            color: #2c5f2d;
+            font-weight: 600;
+        }
+
+        /* Categories */
+        .gallery-kitch-category-list {
+            max-height: 320px;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+
+        .gallery-kitch-category-list::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .gallery-kitch-category-list::-webkit-scrollbar-track {
+            background: #f0f0f0;
+            border-radius: 3px;
+        }
+
+        .gallery-kitch-category-list::-webkit-scrollbar-thumb {
+            background: #2c5f2d;
+            border-radius: 3px;
+        }
+
+        .gallery-kitch-category-item {
+            margin-bottom: 12px;
+        }
+
+        .gallery-kitch-checkbox-wrapper {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 6px;
+            transition: background-color 0.2s;
+        }
+
+        .gallery-kitch-checkbox-wrapper:hover {
+            background-color: #f8f7f4;
+        }
+
+        .gallery-kitch-checkbox {
+            width: 18px;
+            height: 18px;
+            border: 2px solid #e5e5e5;
+            border-radius: 4px;
+            margin-right: 12px;
+            cursor: pointer;
+            position: relative;
+            flex-shrink: 0;
+            transition: all 0.2s;
+        }
+
+        .gallery-kitch-checkbox input {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+            width: 18px;
+            height: 18px;
+            margin: 0;
+        }
+
+        .gallery-kitch-checkbox input:checked + .gallery-kitch-checkbox-custom {
+            background-color: #2c5f2d;
+            border-color: #2c5f2d;
+        }
+
+        .gallery-kitch-checkbox input:checked + .gallery-kitch-checkbox-custom::after {
+            opacity: 1;
+        }
+
+        .gallery-kitch-checkbox-custom {
+            width: 18px;
+            height: 18px;
+            border: 2px solid #e5e5e5;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .gallery-kitch-checkbox-custom::after {
+            content: '✓';
+            color: #fff;
+            font-size: 12px;
+            font-weight: bold;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+
+        .gallery-kitch-category-label {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex: 1;
+            cursor: pointer;
+        }
+
+        .gallery-kitch-category-name {
+            font-size: 14px;
+            color: #1a1a1a;
+            font-weight: 500;
+        }
+
+        .gallery-kitch-category-count {
+            font-size: 12px;
+            color: #666;
+            background-color: #f0f0f0;
+            padding: 2px 8px;
+            border-radius: 10px;
+        }
+
+
+
+        /* Product Grid */
+        .gallery-kitch-product-grid {
+            flex: 1;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .gallery-kitch-product-card {
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .gallery-kitch-product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+        }
+
+        .gallery-kitch-product-card.gallery-kitch-hidden {
+            display: none;
+        }
+
+        .gallery-kitch-no-results {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 60px 20px;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .gallery-kitch-no-results-icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+            opacity: 0.3;
+        }
+
+        .gallery-kitch-no-results-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 12px;
+        }
+
+        .gallery-kitch-no-results-text {
+            font-size: 16px;
+            color: #666;
+        }
+
+        .gallery-kitch-results-count {
+            grid-column: 1 / -1;
+            padding: 16px 0;
+            font-size: 15px;
+            color: #666;
+            font-weight: 500;
+        }
+
+        .gallery-kitch-results-number {
+            color: #2c5f2d;
+            font-weight: 700;
+        }
+
+        .gallery-kitch-product-image-wrapper {
+            position: relative;
+            width: 100%;
+            padding-top: 100%;
+            background-color: #f8f7f4;
+            overflow: hidden;
+        }
+
+        .gallery-kitch-product-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .gallery-kitch-product-card:hover .gallery-kitch-product-image {
+            transform: scale(1.05);
+        }
+
+        .gallery-kitch-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background-color: #dc2626;
+            color: #fff;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            z-index: 1;
+        }
+
+        .gallery-kitch-product-info {
+            padding: 16px;
+        }
+
+        .gallery-kitch-product-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: #6366f1;
+            margin-bottom: 8px;
+            text-decoration: none;
+            display: block;
+            transition: color 0.2s;
+        }
+
+        .gallery-kitch-product-title:hover {
+            color: #2c5f2d;
+        }
+
+        .gallery-kitch-product-price-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .gallery-kitch-product-price {
+            font-size: 24px;
+            font-weight: 700;
+            color: #dc2626;
+        }
+
+        .gallery-kitch-product-old-price {
+            font-size: 16px;
+            color: #666;
+            text-decoration: line-through;
+        }
+
+        .gallery-kitch-product-rating-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .gallery-kitch-product-rating-text {
+            font-size: 13px;
+            color: #1a1a1a;
+            font-weight: 600;
+        }
+
+        .gallery-kitch-product-seller-badge {
+            background: linear-gradient(135deg, #2c5f2d 0%, #16a34a 100%);
+            color: #fff;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .gallery-kitch-product-seller-icon {
+            font-size: 14px;
+        }
+
+        .gallery-kitch-product-thumbnails {
+            display: flex;
+            gap: 8px;
+            padding: 0 12px 12px;
+        }
+
+        .gallery-kitch-product-thumbnail {
+            width: 60px;
+            height: 60px;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 2px solid #e5e5e5;
+            cursor: pointer;
+            transition: border-color 0.2s;
+        }
+
+        .gallery-kitch-product-thumbnail:hover {
+            border-color: #2c5f2d;
+        }
+
+        .gallery-kitch-product-thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .gallery-kitch-sidebar {
+                width: 240px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .gallery-kitch-container {
+                flex-direction: column;
+            }
+
+            .gallery-kitch-sidebar {
+                width: 100%;
+                position: static;
+            }
+
+            .gallery-kitch-category-list {
+                max-height: 240px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="gallery-kitch-container">
+        <!-- Sidebar Filter -->
+        <aside class="gallery-kitch-sidebar">
+            <div class="gallery-kitch-filter-header">
+                <h2 class="gallery-kitch-filter-title">
+                    <span class="gallery-kitch-filter-icon">⚙</span>
+                    Filters
+                </h2>
+                <button class="gallery-kitch-reset-btn" onclick="resetFilters()">Reset All</button>
+            </div>
+
+            <!-- Price Range Filter -->
+            <div class="gallery-kitch-filter-section">
+                <h3 class="gallery-kitch-filter-section-title">Price Range</h3>
+                <div class="gallery-kitch-price-range">
+                    <div class="gallery-kitch-price-inputs">
+                        <div class="gallery-kitch-price-input-wrapper">
+                            <label class="gallery-kitch-price-label">Min</label>
+                            <input type="number" class="gallery-kitch-price-input" id="minPrice" value="0" min="0" max="10000">
+                        </div>
+                        <div class="gallery-kitch-price-input-wrapper">
+                            <label class="gallery-kitch-price-label">Max</label>
+                            <input type="number" class="gallery-kitch-price-input" id="maxPrice" value="8500" min="0" max="10000">
+                        </div>
+                    </div>
+                    <div class="gallery-kitch-price-slider">
+                        <input type="range" class="gallery-kitch-slider" id="priceSlider" min="0" max="10000" value="8500">
+                    </div>
+                    <div class="gallery-kitch-price-display">
+                        <span>Range:</span>
+                        <span class="gallery-kitch-price-value">BDT 0 - BDT 8,500</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Categories Filter -->
+            <div class="gallery-kitch-filter-section">
+                <h3 class="gallery-kitch-filter-section-title">Categories</h3>
+                <div class="gallery-kitch-category-list">
+                    <div class="gallery-kitch-category-item">
+                        <label class="gallery-kitch-checkbox-wrapper">
+                            <input type="checkbox" id="blazers" class="gallery-kitch-category-checkbox">
+                            <div class="gallery-kitch-checkbox-custom"></div>
+                            <div class="gallery-kitch-category-label">
+                                <span class="gallery-kitch-category-name">Blazers</span>
+                                <span class="gallery-kitch-category-count">12</span>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="gallery-kitch-category-item">
+                        <label class="gallery-kitch-checkbox-wrapper">
+                            <input type="checkbox" id="bluetooth" class="gallery-kitch-category-checkbox">
+                            <div class="gallery-kitch-checkbox-custom"></div>
+                            <div class="gallery-kitch-category-label">
+                                <span class="gallery-kitch-category-name">Bluetooth Speakers</span>
+                                <span class="gallery-kitch-category-count">8</span>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="gallery-kitch-category-item">
+                        <label class="gallery-kitch-checkbox-wrapper">
+                            <input type="checkbox" id="cardigans" class="gallery-kitch-category-checkbox">
+                            <div class="gallery-kitch-checkbox-custom"></div>
+                            <div class="gallery-kitch-category-label">
+                                <span class="gallery-kitch-category-name">Cardigans</span>
+                                <span class="gallery-kitch-category-count">15</span>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="gallery-kitch-category-item">
+                        <label class="gallery-kitch-checkbox-wrapper">
+                            <input type="checkbox" id="casual" class="gallery-kitch-category-checkbox">
+                            <div class="gallery-kitch-checkbox-custom"></div>
+                            <div class="gallery-kitch-category-label">
+                                <span class="gallery-kitch-category-name">Casual</span>
+                                <span class="gallery-kitch-category-count">24</span>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="gallery-kitch-category-item">
+                        <label class="gallery-kitch-checkbox-wrapper">
+                            <input type="checkbox" id="coats" class="gallery-kitch-category-checkbox">
+                            <div class="gallery-kitch-checkbox-custom"></div>
+                            <div class="gallery-kitch-category-label">
+                                <span class="gallery-kitch-category-name">Coats</span>
+                                <span class="gallery-kitch-category-count">18</span>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="gallery-kitch-category-item">
+                        <label class="gallery-kitch-checkbox-wrapper">
+                            <input type="checkbox" id="dresses" class="gallery-kitch-category-checkbox">
+                            <div class="gallery-kitch-checkbox-custom"></div>
+                            <div class="gallery-kitch-category-label">
+                                <span class="gallery-kitch-category-name">Dresses</span>
+                                <span class="gallery-kitch-category-count">31</span>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="gallery-kitch-category-item">
+                        <label class="gallery-kitch-checkbox-wrapper">
+                            <input type="checkbox" id="formal" class="gallery-kitch-category-checkbox">
+                            <div class="gallery-kitch-checkbox-custom"></div>
+                            <div class="gallery-kitch-category-label">
+                                <span class="gallery-kitch-category-name">Formal</span>
+                                <span class="gallery-kitch-category-count">22</span>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="gallery-kitch-category-item">
+                        <label class="gallery-kitch-checkbox-wrapper">
+                            <input type="checkbox" id="hoodies" class="gallery-kitch-category-checkbox">
+                            <div class="gallery-kitch-checkbox-custom"></div>
+                            <div class="gallery-kitch-category-label">
+                                <span class="gallery-kitch-category-name">Hoodies</span>
+                                <span class="gallery-kitch-category-count">19</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+
+        </aside>
+
+        <!-- Product Grid -->
+        <main class="gallery-kitch-product-grid">
+            <!-- Product Card 1 -->
+            <article class="gallery-kitch-product-card" data-category="bluetooth" data-price="800">
+                <div class="gallery-kitch-product-image-wrapper">
+                    <span class="gallery-kitch-badge">HOT SALE</span>
+                    <img src="https://images.unsplash.com/photo-1585515320310-259814833f62?w=500&h=500&fit=crop" alt="Replacement Blender Blade" class="gallery-kitch-product-image">
+                </div>
+                <div class="gallery-kitch-product-thumbnails">
+                    <div class="gallery-kitch-product-thumbnail">
+                        <img src="https://images.unsplash.com/photo-1585515320310-259814833f62?w=100&h=100&fit=crop" alt="Thumbnail 1">
+                    </div>
+                    <div class="gallery-kitch-product-thumbnail">
+                        <img src="https://images.unsplash.com/photo-1570222094114-d054a817e56b?w=100&h=100&fit=crop" alt="Thumbnail 2">
+                    </div>
+                    <div class="gallery-kitch-product-thumbnail">
+                        <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=100&h=100&fit=crop" alt="Thumbnail 3">
+                    </div>
+                </div>
+                <div class="gallery-kitch-product-info">
+                    <a href="#" class="gallery-kitch-product-title">Replacement Blender Blade</a>
+                    <div class="gallery-kitch-product-price-wrapper">
+                        <span class="gallery-kitch-product-price">$800.00</span>
+                        <span class="gallery-kitch-product-old-price">$1,000.00</span>
+                    </div>
+                    <div class="gallery-kitch-product-rating-wrapper">
+                        <span class="gallery-kitch-product-rating-text">#1 TOP RATED in Gourmet Food</span>
+                    </div>
+                    <div class="gallery-kitch-product-seller-badge">
+                        <span class="gallery-kitch-product-seller-icon">⭐</span>
+                        <span>Star seller | 15K+ sold</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Product Card 2 -->
+            <article class="gallery-kitch-product-card" data-category="casual" data-price="1150">
+                <div class="gallery-kitch-product-image-wrapper">
+                    <span class="gallery-kitch-badge">SALE</span>
+                    <img src="https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=500&h=500&fit=crop" alt="Men's Cotton Panjabi" class="gallery-kitch-product-image">
+                </div>
+                <div class="gallery-kitch-product-thumbnails">
+                    <div class="gallery-kitch-product-thumbnail">
+                        <img src="https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=100&h=100&fit=crop" alt="Thumbnail 1">
+                    </div>
+                    <div class="gallery-kitch-product-thumbnail">
+                        <img src="https://images.unsplash.com/photo-1622470953794-aa9c70b0fb9d?w=100&h=100&fit=crop" alt="Thumbnail 2">
+                    </div>
+                    <div class="gallery-kitch-product-thumbnail">
+                        <img src="https://images.unsplash.com/photo-1622445275463-afa2ab738c34?w=100&h=100&fit=crop" alt="Thumbnail 3">
+                    </div>
+                </div>
+                <div class="gallery-kitch-product-info">
+                    <a href="#" class="gallery-kitch-product-title">Men's Cotton Panjabi</a>
+                    <div class="gallery-kitch-product-price-wrapper">
+                        <span class="gallery-kitch-product-price">BDT 1,150</span>
+                        <span class="gallery-kitch-product-old-price">BDT 1,500</span>
+                    </div>
+                    <div class="gallery-kitch-product-rating-wrapper">
+                        <span class="gallery-kitch-product-rating-text">#2 BEST SELLER in Fashion</span>
+                    </div>
+                    <div class="gallery-kitch-product-seller-badge">
+                        <span class="gallery-kitch-product-seller-icon">⭐</span>
+                        <span>Top rated | 8K+ sold</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Product Card 3 -->
+            <article class="gallery-kitch-product-card" data-category="coats" data-price="6800">
+                <div class="gallery-kitch-product-image-wrapper">
+                    <span class="gallery-kitch-badge">SALE</span>
+                    <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?w=500&h=500&fit=crop" alt="Men's Winter Coat" class="gallery-kitch-product-image">
+                </div>
+                <div class="gallery-kitch-product-thumbnails">
+                    <div class="gallery-kitch-product-thumbnail">
+                        <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?w=100&h=100&fit=crop" alt="Thumbnail 1">
+                    </div>
+                    <div class="gallery-kitch-product-thumbnail">
+                        <img src="https://images.unsplash.com/photo-1544923408-75c5cef46f14?w=100&h=100&fit=crop" alt="Thumbnail 2">
+                    </div>
+                    <div class="gallery-kitch-product-thumbnail">
+                        <img src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=100&h=100&fit=crop" alt="Thumbnail 3">
+                    </div>
+                </div>
+                <div class="gallery-kitch-product-info">
+                    <a href="#" class="gallery-kitch-product-title">Men's Winter Coat</a>
+                    <div class="gallery-kitch-product-price-wrapper">
+                        <span class="gallery-kitch-product-price">BDT 6,800</span>
+                        <span class="gallery-kitch-product-old-price">BDT 7,800</span>
+                    </div>
+                    <div class="gallery-kitch-product-rating-wrapper">
+                        <span class="gallery-kitch-product-rating-text">#3 TRENDING in Coats</span>
+                    </div>
+                    <div class="gallery-kitch-product-seller-badge">
+                        <span class="gallery-kitch-product-seller-icon">⭐</span>
+                        <span>Premium | 3K+ sold</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Product Card 4 -->
+            <article class="gallery-kitch-product-card" data-category="cardigans" data-price="1900">
+                <div class="gallery-kitch-product-image-wrapper">
+                    <span class="gallery-kitch-badge">SALE</span>
+                    <img src="https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=500&h=500&fit=crop" alt="Women's Knit Cardigan" class="gallery-kitch-product-image">
+                </div>
+                <div class="gallery-kitch-product-thumbnails">
+                    <div class="gallery-kitch-product-thumbnail">
+                        <img src="https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=100&h=100&fit=crop" alt="Thumbnail 1">
+                    </div>
+                    <div class="gallery-kitch-product-thumbnail">
+                        <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=100&h=100&fit=crop" alt="Thumbnail 2">
+                    </div>
+                    <div class="gallery-kitch-product-thumbnail">
+                        <img src="https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?w=100&h=100&fit=crop" alt="Thumbnail 3">
+                    </div>
+                </div>
+                <div class="gallery-kitch-product-info">
+                    <a href="#" class="gallery-kitch-product-title">Women's Knit Cardigan</a>
+                    <div class="gallery-kitch-product-price-wrapper">
+                        <span class="gallery-kitch-product-price">BDT 1,900</span>
+                        <span class="gallery-kitch-product-old-price">BDT 2,300</span>
+                    </div>
+                    <div class="gallery-kitch-product-rating-wrapper">
+                        <span class="gallery-kitch-product-rating-text">#1 NEW ARRIVAL</span>
+                    </div>
+                    <div class="gallery-kitch-product-seller-badge">
+                        <span class="gallery-kitch-product-seller-icon">⭐</span>
+                        <span>Featured | 12K+ sold</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Product Card 5 -->
+            <article class="gallery-kitch-product-card" data-category="formal" data-price="2200">
+                <div class="gallery-kitch-product-image-wrapper">
+                    <span class="gallery-kitch-badge">SALE</span>
+                    <img src="https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=500&h=500&fit=crop" alt="Men's Casual Shirt" class="gallery-kitch-product-image">
+                </div>
+                <div class="gallery-kitch-product-thumbnails">
+                    <div class="gallery-kitch-product-thumbnail">
+                        <img src="https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=100&h=100&fit=crop" alt="Thumbnail 1">
+                    </div>
+                    <div class="gallery-kitch-product-thumbnail">
+                        <img src="https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=100&h=100&fit=crop" alt="Thumbnail 2">
+                    </div>
+                    <div class="gallery-kitch-product-thumbnail">
+                        <img src="https://images.unsplash.com/photo-1603252109612-0fff6c872eb9?w=100&h=100&fit=crop" alt="Thumbnail 3">
+                    </div>
+                </div>
+                <div class="gallery-kitch-product-info">
+                    <a href="#" class="gallery-kitch-product-title">Men's Formal Shirt</a>
+                    <div class="gallery-kitch-product-price-wrapper">
+                        <span class="gallery-kitch-product-price">BDT 2,200</span>
+                        <span class="gallery-kitch-product-old-price">BDT 2,800</span>
+                    </div>
+                    <div class="gallery-kitch-product-rating-wrapper">
+                        <span class="gallery-kitch-product-rating-text">#4 HOT DEAL</span>
+                    </div>
+                    <div class="gallery-kitch-product-seller-badge">
+                        <span class="gallery-kitch-product-seller-icon">⭐</span>
+                        <span>Bestseller | 20K+ sold</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Product Card 6 -->
+            <article class="gallery-kitch-product-card" data-category="dresses" data-price="3500">
+                <div class="gallery-kitch-product-image-wrapper">
+                    <span class="gallery-kitch-badge">SALE</span>
+                    <img src="https://images.unsplash.com/photo-1594938328870-f33d4c681c9e?w=500&h=500&fit=crop" alt="Women's Long Dress" class="gallery-kitch-product-image">
+                </div>
+                <div class="gallery-kitch-product-thumbnails">
+                    <div class="gallery-kitch-product-thumbnail">
+                        <img src="https://images.unsplash.com/photo-1594938328870-f33d4c681c9e?w=100&h=100&fit=crop" alt="Thumbnail 1">
+                    </div>
+                    <div class="gallery-kitch-product-thumbnail">
+                        <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=100&h=100&fit=crop" alt="Thumbnail 2">
+                    </div>
+                    <div class="gallery-kitch-product-thumbnail">
+                        <img src="https://images.unsplash.com/photo-1566174053879-31528523f8ae?w=100&h=100&fit=crop" alt="Thumbnail 3">
+                    </div>
+                </div>
+                <div class="gallery-kitch-product-info">
+                    <a href="#" class="gallery-kitch-product-title">Women's Long Dress</a>
+                    <div class="gallery-kitch-product-price-wrapper">
+                        <span class="gallery-kitch-product-price">BDT 3,500</span>
+                        <span class="gallery-kitch-product-old-price">BDT 4,200</span>
+                    </div>
+                    <div class="gallery-kitch-product-rating-wrapper">
+                        <span class="gallery-kitch-product-rating-text">#2 POPULAR CHOICE</span>
+                    </div>
+                    <div class="gallery-kitch-product-seller-badge">
+                        <span class="gallery-kitch-product-seller-icon">⭐</span>
+                        <span>Verified | 9K+ sold</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Product Card 7 -->
+            <article class="gallery-kitch-product-card" data-category="blazers" data-price="4500">
+                <div class="gallery-kitch-product-image-wrapper">
+                    <span class="gallery-kitch-badge">NEW</span>
+                    <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=500&h=500&fit=crop" alt="Men's Blazer" class="gallery-kitch-product-image">
+                </div>
+                <div class="gallery-kitch-product-thumbnails">
+                    <div class="gallery-kitch-product-thumbnail">
+                        <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=100&h=100&fit=crop" alt="Thumbnail 1">
+                    </div>
+                    <div class="gallery-kitch-product-thumbnail">
+                        <img src="https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=100&h=100&fit=crop" alt="Thumbnail 2">
+                    </div>
+                    <div class="gallery-kitch-product-thumbnail">
+                        <img src="https://images.unsplash.com/photo-1617137984095-74e4e5e3613f?w=100&h=100&fit=crop" alt="Thumbnail 3">
+                    </div>
+                </div>
+                <div class="gallery-kitch-product-info">
+                    <a href="#" class="gallery-kitch-product-title">Premium Men's Blazer</a>
+                    <div class="gallery-kitch-product-price-wrapper">
+                        <span class="gallery-kitch-product-price">BDT 4,500</span>
+                        <span class="gallery-kitch-product-old-price">BDT 5,500</span>
+                    </div>
+                    <div class="gallery-kitch-product-rating-wrapper">
+                        <span class="gallery-kitch-product-rating-text">#1 TRENDING in Blazers</span>
+                    </div>
+                    <div class="gallery-kitch-product-seller-badge">
+                        <span class="gallery-kitch-product-seller-icon">⭐</span>
+                        <span>Top Choice | 5K+ sold</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Product Card 8 -->
+            <article class="gallery-kitch-product-card" data-category="hoodies" data-price="2800">
+                <div class="gallery-kitch-product-image-wrapper">
+                    <span class="gallery-kitch-badge">SALE</span>
+                    <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=500&h=500&fit=crop" alt="Men's Hoodie" class="gallery-kitch-product-image">
+                </div>
+                <div class="gallery-kitch-product-thumbnails">
+                    <div class="gallery-kitch-product-thumbnail">
+                        <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=100&h=100&fit=crop" alt="Thumbnail 1">
+                    </div>
+                    <div class="gallery-kitch-product-thumbnail">
+                        <img src="https://images.unsplash.com/photo-1620799140188-3b2a02fd9a77?w=100&h=100&fit=crop" alt="Thumbnail 2">
+                    </div>
+                    <div class="gallery-kitch-product-thumbnail">
+                        <img src="https://images.unsplash.com/photo-1620799139834-6b8f844fbe61?w=100&h=100&fit=crop" alt="Thumbnail 3">
+                    </div>
+                </div>
+                <div class="gallery-kitch-product-info">
+                    <a href="#" class="gallery-kitch-product-title">Comfortable Hoodie</a>
+                    <div class="gallery-kitch-product-price-wrapper">
+                        <span class="gallery-kitch-product-price">BDT 2,800</span>
+                        <span class="gallery-kitch-product-old-price">BDT 3,200</span>
+                    </div>
+                    <div class="gallery-kitch-product-rating-wrapper">
+                        <span class="gallery-kitch-product-rating-text">#3 BEST SELLER</span>
+                    </div>
+                    <div class="gallery-kitch-product-seller-badge">
+                        <span class="gallery-kitch-product-seller-icon">⭐</span>
+                        <span>Popular | 11K+ sold</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Product Card 6 -->
+            <article class="gallery-kitch-product-card">
+                <div class="gallery-kitch-product-image-wrapper">
+                    <span class="gallery-kitch-badge">SALE</span>
+                    <img src="https://images.unsplash.com/photo-1594938328870-f33d4c681c9e?w=500&h=500&fit=crop" alt="Women's Long Dress" class="gallery-kitch-product-image">
+                </div>
+                <div class="gallery-kitch-product-thumbnails">
+                    <div class="gallery-kitch-product-thumbnail">
+                        <img src="https://images.unsplash.com/photo-1594938328870-f33d4c681c9e?w=100&h=100&fit=crop" alt="Thumbnail 1">
+                    </div>
+                    <div class="gallery-kitch-product-thumbnail">
+                        <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=100&h=100&fit=crop" alt="Thumbnail 2">
+                    </div>
+                    <div class="gallery-kitch-product-thumbnail">
+                        <img src="https://images.unsplash.com/photo-1566174053879-31528523f8ae?w=100&h=100&fit=crop" alt="Thumbnail 3">
+                    </div>
+                </div>
+                <div class="gallery-kitch-product-info">
+                    <a href="#" class="gallery-kitch-product-title">Women's Long Dress</a>
+                    <div class="gallery-kitch-product-price-wrapper">
+                        <span class="gallery-kitch-product-price">BDT 3,500</span>
+                        <span class="gallery-kitch-product-old-price">BDT 4,200</span>
+                    </div>
+                    <div class="gallery-kitch-product-rating-wrapper">
+                        <span class="gallery-kitch-product-rating-text">#2 POPULAR CHOICE</span>
+                    </div>
+                    <div class="gallery-kitch-product-seller-badge">
+                        <span class="gallery-kitch-product-seller-icon">⭐</span>
+                        <span>Verified | 9K+ sold</span>
+                    </div>
+                </div>
+            </article>
+        </main>
+    </div>
+
+    <script>
+        // Price Slider Functionality
+        const priceSlider = document.getElementById('priceSlider');
+        const minPriceInput = document.getElementById('minPrice');
+        const maxPriceInput = document.getElementById('maxPrice');
+        const priceDisplay = document.querySelector('.gallery-kitch-price-value');
+
+        // Debounce function for price inputs
+        let priceTimeout;
+        function debouncedAutoFilter() {
+            clearTimeout(priceTimeout);
+            priceTimeout = setTimeout(() => {
+                autoApplyFilters();
+            }, 500); // Wait 500ms after user stops typing
+        }
+
+        function updatePriceDisplay() {
+            const min = minPriceInput.value;
+            const max = maxPriceInput.value;
+            priceDisplay.textContent = `BDT ${parseInt(min).toLocaleString()} - BDT ${parseInt(max).toLocaleString()}`;
+            
+            // Update slider gradient
+            const percentage = (max / 10000) * 100;
+            priceSlider.style.background = `linear-gradient(to right, #2c5f2d 0%, #2c5f2d ${percentage}%, #e5e5e5 ${percentage}%, #e5e5e5 100%)`;
+        }
+
+        priceSlider.addEventListener('input', function() {
+            maxPriceInput.value = this.value;
+            updatePriceDisplay();
+            debouncedAutoFilter();
+        });
+
+        minPriceInput.addEventListener('input', function() {
+            updatePriceDisplay();
+            debouncedAutoFilter();
+        });
+
+        maxPriceInput.addEventListener('input', function() {
+            priceSlider.value = this.value;
+            updatePriceDisplay();
+            debouncedAutoFilter();
+        });
+
+        // Auto Apply Filters Function
+        function autoApplyFilters() {
+            const filters = {
+                priceRange: {
+                    min: parseInt(minPriceInput.value) || 0,
+                    max: parseInt(maxPriceInput.value) || 10000
+                },
+                categories: []
+            };
+
+            // Collect selected categories
+            document.querySelectorAll('.gallery-kitch-category-checkbox:checked').forEach(input => {
+                filters.categories.push(input.id);
+            });
+
+            console.log('Auto-Applied Filters:', filters);
+            console.log('Selected Categories:', filters.categories);
+            
+            // Filter products
+            filterProducts(filters);
+        }
+
+        // Filter Products Function
+        function filterProducts(filters) {
+            const productCards = document.querySelectorAll('.gallery-kitch-product-card');
+            let visibleCount = 0;
+
+            productCards.forEach(card => {
+                const productPrice = parseInt(card.getAttribute('data-price')) || 0;
+                const productCategory = card.getAttribute('data-category');
+
+                // Check price range
+                const priceMatch = productPrice >= filters.priceRange.min && productPrice <= filters.priceRange.max;
+
+                // Check category
+                const categoryMatch = filters.categories.length === 0 || filters.categories.includes(productCategory);
+
+                // Show or hide product
+                if (priceMatch && categoryMatch) {
+                    card.classList.remove('gallery-kitch-hidden');
+                    visibleCount++;
+                } else {
+                    card.classList.add('gallery-kitch-hidden');
+                }
+            });
+
+            // Update or create results count display
+            updateResultsCount(visibleCount);
+
+            console.log(`Showing ${visibleCount} products`);
+        }
+
+        // Update Results Count
+        function updateResultsCount(count) {
+            // Remove existing count/no results
+            const existingCount = document.querySelector('.gallery-kitch-results-count');
+            const existingNoResults = document.querySelector('.gallery-kitch-no-results');
+            if (existingCount) existingCount.remove();
+            if (existingNoResults) existingNoResults.remove();
+
+            const productGrid = document.querySelector('.gallery-kitch-product-grid');
+
+            if (count === 0) {
+                // Show no results message
+                const noResults = document.createElement('div');
+                noResults.className = 'gallery-kitch-no-results';
+                noResults.innerHTML = `
+                    <div class="gallery-kitch-no-results-icon">🔍</div>
+                    <h3 class="gallery-kitch-no-results-title">No Products Found</h3>
+                    <p class="gallery-kitch-no-results-text">Try adjusting your filters to see more results</p>
+                `;
+                productGrid.insertBefore(noResults, productGrid.firstChild);
+            } else {
+                // Show results count
+                const resultsCount = document.createElement('div');
+                resultsCount.className = 'gallery-kitch-results-count';
+                resultsCount.innerHTML = `Showing <span class="gallery-kitch-results-number">${count}</span> product${count !== 1 ? 's' : ''}`;
+                productGrid.insertBefore(resultsCount, productGrid.firstChild);
+            }
+        }
+
+        // Reset Filters Function
+        function resetFilters() {
+            // Reset price range
+            minPriceInput.value = 0;
+            maxPriceInput.value = 8500;
+            priceSlider.value = 8500;
+            updatePriceDisplay();
+
+            // Uncheck all checkboxes
+            document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+                checkbox.checked = false;
+            });
+
+            console.log('Filters reset');
+            autoApplyFilters();
+        }
+
+        // Add event listeners to all filter inputs for auto-apply
+        function initAutoFilters() {
+            // Categories - attach event listeners
+            document.querySelectorAll('.gallery-kitch-category-checkbox').forEach(checkbox => {
+                checkbox.addEventListener('change', function() {
+                    console.log('Checkbox changed:', this.id, 'Checked:', this.checked);
+                    autoApplyFilters();
+                });
+            });
+            
+            console.log('Auto-filters initialized. Found', document.querySelectorAll('.gallery-kitch-category-checkbox').length, 'category checkboxes');
+        }
+
+        // Initialize
+        updatePriceDisplay();
+        initAutoFilters();
+    </script>
+</body>
+</html>

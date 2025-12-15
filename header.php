@@ -29,22 +29,26 @@
             <div class="gallery-kitch-logo">Gallery<span>Kitch</span></div>
             <button class="gallery-kitch-mobile-menu-btn" onclick="galleryKitchToggleMenu()" aria-label="Toggle menu">☰</button>
             <div class="gallery-kitch-nav-menu" id="galleryKitchNavMenu">
-                <a href="#menu" onclick="galleryKitchSmoothScroll('menu')">Menu</a>
-                <a href="#about" onclick="galleryKitchSmoothScroll('about')">About Us</a>
-                <a href="#reservations" onclick="galleryKitchOpenReservationModal()">Reservations</a>
-                <a href="#events" onclick="galleryKitchSmoothScroll('events')">Events</a>
-                <a href="#contact" onclick="galleryKitchSmoothScroll('contact')">Contact</a>
+                <a href="#menu">Menu</a>
+                <a href="#about">About Us</a>
+                <a href="#reservations">Reservations</a>
+                <a href="#events">Events</a>
+                <a href="#contact">Contact</a>
             </div>
             <div class="gallery-kitch-header-actions">
-                <div onclick="galleryKitchOpenCart()" id="galleryKitchCartButton">Cart (0)</div>
+                <div id="galleryKitchCartButton">
+                    <a href="<?php echo esc_url( wc_get_cart_url() ); ?>">
+                        Cart (<?php echo WC()->cart ? WC()->cart->get_cart_contents_count() : 0; ?>)
+                    </a>
+                </div>
                 <div class="gallery-kitch-search-container">
                     <input type="text" 
                         class="gallery-kitch-search-input" 
                         placeholder="Search menu items..."
-                        id="galleryKitchSearchInput"
-                        onkeyup="galleryKitchSearchItems()">
-                    <button class="gallery-kitch-search-btn" onclick="galleryKitchPerformSearch()">🔍</button>
+                        id="galleryKitchSearchInput">
+                    <button class="gallery-kitch-search-btn">🔍</button>
                 </div>
             </div>
+
         </div>
     </div>
