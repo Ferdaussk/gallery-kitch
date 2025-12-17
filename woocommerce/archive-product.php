@@ -195,19 +195,6 @@ do_action( 'woocommerce_before_main_content' );
                             ?>
                         </div>
 
-                        <?php if ( ! empty( $attachment_ids ) ) : ?>
-                        <div class="gallery-kitch-product-thumbnails">
-                            <?php
-                            $thumbnail_count = 0;
-                            foreach ( $attachment_ids as $attachment_id ) {
-                                if ( $thumbnail_count >= 3 ) break;
-                                echo wp_get_attachment_image( $attachment_id, 'thumbnail', false, array( 'class' => 'gallery-kitch-product-thumbnail-img' ) );
-                                $thumbnail_count++;
-                            }
-                            ?>
-                        </div>
-                        <?php endif; ?>
-
                         <div class="gallery-kitch-product-info">
                             <a href="<?php echo esc_url( get_permalink() ); ?>" class="gallery-kitch-product-title">
                                 <?php echo esc_html( get_the_title() ); ?>

@@ -21,12 +21,12 @@ get_header('shop'); ?>
                 <?php
                 if (function_exists('woocommerce_breadcrumb')) {
                     woocommerce_breadcrumb(array(
-                        'delimiter' => ' / ',
+                        'delimiter' => '/ ',
                         'wrap_before' => '<nav class="woocommerce-breadcrumb">',
                         'wrap_after' => '</nav>',
                         'before' => '',
                         'after' => '',
-                        'home' => _x('Home', 'breadcrumb', 'woocommerce'),
+                        'home' => _x('Home', 'breadcrumb', 'gallerykitch'),
                     ));
                 }
                 ?>
@@ -85,6 +85,49 @@ get_header('shop'); ?>
                         <?php echo $product->get_price_html(); ?>
                     </div>
 
+                    <div class="gallery-kitch-menu-rating-info">
+                        <?php
+                        $deliver_date = get_post_meta( $product->get_id(), '_delivery_date', true );
+                        if ( $deliver_date ) {
+                            echo '<div class="gallery-kitch-deliver-date">🚚 ' . esc_html( $deliver_date ) . '</div>';
+                        }
+                        ?>
+                    </div>
+                    <?php if ( $product->get_average_rating() > 0 ) : ?>
+                        <div class="gallery-kitch-seller-badge">
+                            <?php
+                            $average = $product->get_average_rating();
+                            $count   = $product->get_review_count();
+                            ?>
+
+                            <?php if ( $count > 0 ) : ?>
+                                <div class="custom-star-rating">
+                                    <?php
+                                    for ( $i = 1; $i <= 5; $i++ ) {
+                                        if ( $average >= $i ) {
+                                            echo '<span class="star full">&#9733;</span>';
+                                        } elseif ( $average > $i - 1 ) {
+                                            echo '<span class="star half">&#9733;</span>';
+                                        } else {
+                                            echo '<span class="star empty">&#9733;</span>';
+                                        }
+                                    }
+                                    ?>
+                                </div>
+                                | 
+                                <span class="rating-number"><?php echo esc_html( number_format( $average, 1 ) ); ?></span>
+                                <span class="review-count">(<?php echo esc_html( $count ); ?>) </span> 
+                                    <?php if ( $product->get_total_sales() ) : ?>
+                                        <span class="gallery-kitch-single-page-sold">
+                                            <?php echo esc_html( $product->get_total_sales() ); ?>+ sold
+                                        </span>
+                                    <?php endif; ?>
+                            <?php else : ?>
+                                <span><?php esc_html_e( 'No reviews yet', 'gallery-kitch' ); ?></span>
+                            <?php endif; ?>
+                        </div>
+                    <?php endif; ?>
+
                     <!-- Product Description -->
                     <div class="product-short-description">
                         <?php echo $product->get_short_description(); ?>
@@ -99,143 +142,119 @@ get_header('shop'); ?>
                     <div class="product-meta">
                         <?php if (wc_product_sku_enabled() && ($product->get_sku() || $product->is_type('variable'))) : ?>
                             <span class="sku-wrapper">
-                                <strong><?php esc_html_e('SKU:', 'woocommerce'); ?></strong> 
-                                <span class="sku"><?php echo ($sku = $product->get_sku()) ? $sku : esc_html__('N/A', 'woocommerce'); ?></span>
+                                <strong><?php esc_html_e('SKU:', 'gallerykitch'); ?></strong> 
+                                <span class="sku"><?php echo ($sku = $product->get_sku()) ? $sku : esc_html__('N/A', 'gallerykitch'); ?></span>
                             </span>
                         <?php endif; ?>
 
-                        <?php echo wc_get_product_category_list($product->get_id(), ', ', '<span class="posted_in"><strong>' . _n('Category:', 'Categories:', count($product->get_category_ids()), 'woocommerce') . '</strong> ', '</span>'); ?>
+                        <?php echo wc_get_product_category_list($product->get_id(), ', ', '<span class="posted_in"><strong>' . _n('Category:', 'Categories:', count($product->get_category_ids()), 'gallerykitch') . '</strong> ', '</span>'); ?>
 
-                        <?php echo wc_get_product_tag_list($product->get_id(), ', ', '<span class="tagged_as"><strong>' . _n('Tag:', 'Tags:', count($product->get_tag_ids()), 'woocommerce') . '</strong> ', '</span>'); ?>
+                        <?php echo wc_get_product_tag_list($product->get_id(), ', ', '<span class="tagged_as"><strong>' . _n('Tag:', 'Tags:', count($product->get_tag_ids()), 'gallerykitch') . '</strong> ', '</span>'); ?>
                     </div>
+                </div>
+            </div>
+
+            <!-- Checkout Section -->
+            <div class="checkout-section-wrapper">
+                <h2 class="checkout-title">
+                    <?php esc_html_e( 'Checkout', 'gallery-kitch' ); ?>
+                </h2>
+
+                <div class="checkout-container">
+
+                    <?php if ( class_exists( 'WooCommerce' ) ) : ?>
+
+                        <?php if ( ! WC()->cart->is_empty() ) : ?>
+
+                            <?php
+                            if ( ! defined( 'WOOCOMMERCE_CHECKOUT' ) ) {
+                                define( 'WOOCOMMERCE_CHECKOUT', true );
+                            }
+
+                            $checkout = WC()->checkout();
+                            ?>
+
+                            <form name="checkout"
+                                method="post"
+                                class="checkout woocommerce-checkout two-column-checkout"
+                                action="<?php echo esc_url( wc_get_checkout_url() ); ?>"
+                                enctype="multipart/form-data">
+
+                                <?php do_action( 'woocommerce_checkout_before_customer_details' ); ?>
+
+                                <div class="checkout-columns">
+
+                                    <!-- LEFT COLUMN : CUSTOMER DETAILS -->
+                                    <div class="checkout-left">
+
+                                        <?php if ( $checkout->get_checkout_fields() ) : ?>
+
+                                            <div class="billing-fields">
+                                                <h3><?php esc_html_e( 'Billing Details', 'gallery-kitch' ); ?></h3>
+                                                <?php do_action( 'woocommerce_checkout_billing' ); ?>
+                                            </div>
+
+                                            <div class="shipping-fields">
+                                                <h3><?php esc_html_e( 'Shipping Details', 'gallery-kitch' ); ?></h3>
+                                                <?php do_action( 'woocommerce_checkout_shipping' ); ?>
+                                            </div>
+
+                                        <?php endif; ?>
+
+                                    </div>
+
+                                    <!-- RIGHT COLUMN : ORDER REVIEW -->
+                                    <div class="checkout-right">
+
+                                        <h3><?php esc_html_e( 'Your Order', 'gallery-kitch' ); ?></h3>
+
+                                        <?php
+                                        /**
+                                         * Renders:
+                                         * - Order review table
+                                         * - Payment methods
+                                         * - Place order button
+                                         * - Handles validation & redirect
+                                         */
+                                        do_action( 'woocommerce_checkout_order_review' );
+                                        ?>
+
+                                    </div>
+
+                                </div>
+
+                                <?php do_action( 'woocommerce_checkout_after_customer_details' ); ?>
+
+                            </form>
+
+                        <?php else : ?>
+
+                            <p class="cart-empty-message">
+                                <?php esc_html_e(
+                                    'Your cart is empty. Please add products before checkout.',
+                                    'gallery-kitch'
+                                ); ?>
+                            </p>
+
+                        <?php endif; ?>
+
+                    <?php else : ?>
+
+                        <p>
+                            <?php esc_html_e(
+                                'WooCommerce is not active. Please activate WooCommerce.',
+                                'gallery-kitch'
+                            ); ?>
+                        </p>
+
+                    <?php endif; ?>
+
                 </div>
             </div>
 
             <!-- Product Tabs -->
             <div class="product-tabs-section">
                 <?php woocommerce_output_product_data_tabs(); ?>
-            </div>
-
-            <!-- Checkout Section -->
-            <div class="checkout-section-wrapper">
-                <h2 class="checkout-title"><?php esc_html_e('Checkout', 'gallery-kitch'); ?></h2>
-                
-                <div class="checkout-container">
-                    <?php
-                    // Check if WooCommerce is active
-                    if (class_exists('WooCommerce')) {
-                        ?>
-                        <div class="checkout-form-wrapper">
-                            <?php
-                            // Set up checkout context
-                            if (!defined('WOOCOMMERCE_CHECKOUT')) {
-                                define('WOOCOMMERCE_CHECKOUT', true);
-                            }
-                            
-                            // Get checkout object
-                            $checkout = WC()->checkout();
-                            
-                            // Show cart summary first
-                            if (!WC()->cart->is_empty()) {
-                                ?>
-                                <div class="billing-details-section">
-                                    
-                                    <form name="checkout" method="post" class="checkout woocommerce-checkout" action="<?php echo esc_url(wc_get_checkout_url()); ?>" enctype="multipart/form-data">
-                                        
-                                        <?php if ($checkout->get_checkout_fields()) : ?>
-                                            <?php do_action('woocommerce_checkout_before_customer_details'); ?>
-                                            
-                                            <div class="customer-details-wrapper">
-                                                <div class="billing-fields">
-                                                    <?php do_action('woocommerce_checkout_billing'); ?>
-                                                </div>
-                                                
-                                                <div class="shipping-fields">
-                                                    <?php do_action('woocommerce_checkout_shipping'); ?>
-                                                </div>
-                                            </div>
-                                            
-                                            <?php do_action('woocommerce_checkout_after_customer_details'); ?>
-                                        <?php endif; ?>
-                                        
-                                        <div class="payment-section">
-                                            <h3><?php esc_html_e('Payment', 'woocommerce'); ?></h3>
-                                            <?php woocommerce_checkout_payment(); ?>
-                                        </div>
-                                    </form>
-                                </div>
-                                <div class="order-review-section">
-                                    <h3><?php esc_html_e('Order Summary', 'gallery-kitch'); ?></h3>
-                                    <table class="shop_table woocommerce-checkout-review-order-table">
-                                        <thead>
-                                            <tr>
-                                                <th class="product-name"><?php esc_html_e('Product', 'woocommerce'); ?></th>
-                                                <th class="product-total"><?php esc_html_e('Subtotal', 'woocommerce'); ?></th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            <?php
-                                            foreach (WC()->cart->get_cart() as $cart_item_key => $cart_item) {
-                                                $_product = apply_filters('woocommerce_cart_item_product', $cart_item['data'], $cart_item, $cart_item_key);
-                                                if ($_product && $_product->exists() && $cart_item['quantity'] > 0) {
-                                                    ?>
-                                                    <tr class="cart_item">
-                                                        <td class="product-name">
-                                                            <?php echo wp_kses_post($_product->get_name()); ?>
-                                                            <strong class="product-quantity">× <?php echo $cart_item['quantity']; ?></strong>
-                                                        </td>
-                                                        <td class="product-total">
-                                                            <?php echo WC()->cart->get_product_subtotal($_product, $cart_item['quantity']); ?>
-                                                        </td>
-                                                    </tr>
-                                                    <?php
-                                                }
-                                            }
-                                            ?>
-                                        </tbody>
-                                        <tfoot>
-                                            <tr class="cart-subtotal">
-                                                <th><?php esc_html_e('Subtotal', 'woocommerce'); ?></th>
-                                                <td><?php wc_cart_totals_subtotal_html(); ?></td>
-                                            </tr>
-                                            <?php foreach (WC()->cart->get_coupons() as $code => $coupon) : ?>
-                                                <tr class="cart-discount coupon-<?php echo esc_attr(sanitize_title($code)); ?>">
-                                                    <th><?php wc_cart_totals_coupon_label($coupon); ?></th>
-                                                    <td><?php wc_cart_totals_coupon_html($coupon); ?></td>
-                                                </tr>
-                                            <?php endforeach; ?>
-                                            <?php foreach (WC()->cart->get_fees() as $fee) : ?>
-                                                <tr class="fee">
-                                                    <th><?php echo esc_html($fee->name); ?></th>
-                                                    <td><?php wc_cart_totals_fee_html($fee); ?></td>
-                                                </tr>
-                                            <?php endforeach; ?>
-                                            <?php if (wc_tax_enabled() && !WC()->cart->display_prices_including_tax()) : ?>
-                                                <?php foreach (WC()->cart->get_tax_totals() as $code => $tax) : ?>
-                                                    <tr class="tax-rate tax-rate-<?php echo esc_attr(sanitize_title($code)); ?>">
-                                                        <th><?php echo esc_html($tax->label); ?></th>
-                                                        <td><?php echo wp_kses_post($tax->formatted_amount); ?></td>
-                                                    </tr>
-                                                <?php endforeach; ?>
-                                            <?php endif; ?>
-                                            <tr class="order-total">
-                                                <th><?php esc_html_e('Total', 'woocommerce'); ?></th>
-                                                <td><?php wc_cart_totals_order_total_html(); ?></td>
-                                            </tr>
-                                        </tfoot>
-                                    </table>
-                                </div>
-                                
-                                <?php
-                            } else {
-                                echo '<p>' . esc_html__('Your cart is empty. Please add items to proceed to checkout.', 'gallery-kitch') . '</p>';
-                            }
-                            ?>
-                        </div>
-                        <?php
-                    }
-                    ?>
-                </div>
             </div>
 
             <!-- Related Products -->

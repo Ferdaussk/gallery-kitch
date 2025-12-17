@@ -25,3 +25,10 @@ body {
     background: #f8f7f4;
     overflow-x: hidden;
 }
+.gallery-kitch-flying-item {
+    position: fixed;
+    z-index: 9999;
+    pointer-events: none;
+    font-size: 22px;
+    transition: all 0.8s ease-in-out;
+}

@@ -26,20 +26,32 @@
 
     <div class="gallery-kitch-header">
         <div class="gallery-kitch-header-content">
-            <div class="gallery-kitch-logo">Gallery<span>Kitch</span></div>
+            <a href="/"><div class="gallery-kitch-logo">Gallery<span>Kitch</span></div></a>
             <button class="gallery-kitch-mobile-menu-btn" onclick="galleryKitchToggleMenu()" aria-label="Toggle menu">☰</button>
             <div class="gallery-kitch-nav-menu" id="galleryKitchNavMenu">
-                <a href="#menu">Menu</a>
+                <?php
+                wp_nav_menu( array(
+                    'theme_location' => 'primary',
+                    'container'      => false,
+                    'menu_class'     => 'gallery-kitch-primary-menu',
+                    'fallback_cb'    => '__return_false',
+                    'depth'          => 2,
+                ) );
+                ?>
+                <!-- <a href="#menu">Menu</a>
                 <a href="#about">About Us</a>
                 <a href="#reservations">Reservations</a>
                 <a href="#events">Events</a>
-                <a href="#contact">Contact</a>
+                <a href="#contact">Contact</a> -->
             </div>
             <div class="gallery-kitch-header-actions">
                 <div id="galleryKitchCartButton">
-                    <a href="<?php echo esc_url( wc_get_cart_url() ); ?>">
-                        Cart (<?php echo WC()->cart ? WC()->cart->get_cart_contents_count() : 0; ?>)
-                    </a>
+                    <a href="<?php echo esc_url( wc_get_cart_url() ); ?>" class="gallery-kitch-cart-link">
+    🛒 Cart (<span class="gallery-kitch-cart-count">
+        <?php echo WC()->cart ? WC()->cart->get_cart_contents_count() : 0; ?>
+    </span>)
+</a>
+
                 </div>
                 <div class="gallery-kitch-search-container">
                     <input type="text" 

@@ -1,13 +1,11 @@
-<?php
-// index.php
-get_header(); // header render হবে
+<?php get_header(); ?>
 
+<?php
 if ( have_posts() ) :
     while ( have_posts() ) : the_post();
-        the_content(); // content show করবে
+        the_content();
     endwhile;
-else :
-    echo '<p>No content found</p>';
 endif;
+?>
 
-get_footer(); // footer render হবে
+<?php get_footer(); ?>

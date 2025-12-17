@@ -1,11 +1,32 @@
 <?php
-/**
- * Gallery Kitch Ecommerce Theme Functions
- */
-// Prevent direct access
-if (!defined('ABSPATH')) {
+if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
+
+/**
+ * Enqueue styles
+ */
+function gallery_kitch_assets() {
+    wp_enqueue_style(
+        'gallery-kitch-style',
+        get_stylesheet_uri(),
+        array(),
+        '1.0'
+    );
+}
+add_action( 'wp_enqueue_scripts', 'gallery_kitch_assets' );
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -63,6 +84,8 @@ function gallery_kitch_scripts() {
     // Localize for AJAX
     wp_localize_script('gallery-kitch-theme', 'gallery_kitch_ajax', array(
         'ajax_url' => admin_url('admin-ajax.php'),
+        'cart_url' => wc_get_cart_url(),
+        'cart_fragment_url' => admin_url( 'admin-ajax.php?action=gallery_kitch_cart_count' ),
         'nonce' => wp_create_nonce('gallery_kitch_nonce')
     ));
     
@@ -976,4 +999,74 @@ function modernshop_recently_viewed_products($limit = 4) {
 
 
 
+// Product delivery date =====================
+add_filter( 'woocommerce_product_data_tabs', 'gallerykitch_add_delivery_date_tab' );
+function gallerykitch_add_delivery_date_tab( $tabs ) {
+
+    $tabs['delivery_date'] = array(
+        'label'    => __( 'Delivery Date', 'gallery-kitch' ),
+        'target'   => 'delivery_date_product_data',
+        'priority' => 50,
+    );
+
+    return $tabs;
+}
+add_action( 'woocommerce_product_data_panels', 'gallerykitch_delivery_date_tab_content' );
+function gallerykitch_delivery_date_tab_content() {
+    ?>
+    <div id="delivery_date_product_data" class="panel woocommerce_options_panel">
+        <div class="options_group">
+            <?php
+            woocommerce_wp_text_input( array(
+                'id'          => '_delivery_date',
+                'label'       => __( 'Delivery Date', 'gallery-kitch' ),
+                'placeholder' => 'e.g. 25 December 2025',
+                'default'     => 'Enter delivery date',
+                'desc_tip'    => true,
+                'description' => __( 'Enter delivery date for this product.', 'gallery-kitch' ),
+            ) );
+            ?>
+        </div>
+    </div>
+    <?php
+}
+add_action( 'woocommerce_process_product_meta', 'gallerykitch_save_delivery_date' );
+function gallerykitch_save_delivery_date( $post_id ) {
+
+    if ( isset( $_POST['_delivery_date'] ) ) {
+        update_post_meta(
+            $post_id,
+            '_delivery_date',
+            sanitize_text_field( $_POST['_delivery_date'] )
+        );
+    }
+}
+
+
+// Front page product add to cart btn =====================
+add_action( 'wp_ajax_gallery_kitch_add_to_cart', 'gallery_kitch_add_to_cart' );
+add_action( 'wp_ajax_nopriv_gallery_kitch_add_to_cart', 'gallery_kitch_add_to_cart' );
+function gallery_kitch_add_to_cart() {
+    if ( ! isset( $_POST['product_id'] ) ) {
+        wp_send_json_error();
+    }
+
+    $product_id = absint( $_POST['product_id'] );
+
+    if ( WC()->cart->add_to_cart( $product_id ) ) {
+        wp_send_json_success();
+    } else {
+        wp_send_json_error();
+    }
+}
+// Cart Count
+add_action( 'wp_ajax_gallery_kitch_cart_count', 'gallery_kitch_cart_count' );
+add_action( 'wp_ajax_nopriv_gallery_kitch_cart_count', 'gallery_kitch_cart_count' );
+function gallery_kitch_cart_count() {
+    wp_send_json( array(
+        'count' => WC()->cart->get_cart_contents_count()
+    ));
+}
+
+// Header cart and search =====================
 // Header cart and search =====================

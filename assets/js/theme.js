@@ -373,3 +373,126 @@ jQuery(document).ready(function($){
         });
     });
 });
+
+// Front page product add to cart btn =====================
+// function galleryKitchAddToCart(button, event) {
+//     event.preventDefault();
+
+//     // If already added, go to cart
+//     if (button.classList.contains('added')) {
+//         window.location.href = gallery_kitch_ajax.cart_url;
+//         return;
+//     }
+
+//     const productId = button.getAttribute('data-product-id');
+
+//     button.disabled = true;
+//     button.innerText = 'Adding...';
+
+//     jQuery.ajax({
+//         url: gallery_kitch_ajax.ajax_url,
+//         type: 'POST',
+//         data: {
+//             action: 'gallery_kitch_add_to_cart',
+//             product_id: productId
+//         },
+//         success: function (response) {
+//             if (response.success) {
+//                 button.classList.add('added');
+//                 button.innerText = 'View Cart';
+//             } else {
+//                 button.innerText = 'Add Cart';
+//                 alert('Failed to add product');
+//             }
+//         },
+//         error: function () {
+//             button.innerText = 'Add Cart';
+//             alert('Something went wrong');
+//         },
+//         complete: function () {
+//             button.disabled = false;
+//         }
+//     });
+// }
+function galleryKitchAddToCart(button, event) {
+    event.preventDefault();
+
+    if (button.classList.contains('added')) {
+        window.location.href = gallery_kitch_ajax.cart_url;
+        return;
+    }
+
+    const productId = button.getAttribute('data-product-id');
+
+    button.disabled = true;
+    button.innerText = 'Adding...';
+
+    jQuery.ajax({
+        url: gallery_kitch_ajax.ajax_url,
+        type: 'POST',
+        data: {
+            action: 'gallery_kitch_add_to_cart',
+            product_id: productId
+        },
+        success: function (response) {
+            if (response.success) {
+
+                // 🔥 Fly animation
+                galleryKitchFlyToCart(button);
+
+                // ✅ Button update
+                button.classList.add('added');
+                button.innerText = 'View Cart';
+
+                // 🔄 Update cart count
+                jQuery.get(
+                    gallery_kitch_ajax.cart_fragment_url,
+                    function (data) {
+                        jQuery('.gallery-kitch-cart-count').text(data.count);
+                    }
+                );
+
+            } else {
+                button.innerText = 'Add Cart';
+            }
+        },
+        complete: function () {
+            button.disabled = false;
+        }
+    });
+}
+
+// Fly to Cart + Count Update
+function galleryKitchFlyToCart(button) {
+    const cartLink = document.querySelector('.gallery-kitch-cart-link');
+    if (!cartLink) return;
+
+    const cartRect = cartLink.getBoundingClientRect();
+    const btnRect  = button.getBoundingClientRect();
+
+    const flyingItem = document.createElement('div');
+    flyingItem.className = 'gallery-kitch-flying-item';
+    flyingItem.innerHTML = '🛒';
+
+    flyingItem.style.top  = btnRect.top + 'px';
+    flyingItem.style.left = btnRect.left + 'px';
+
+    document.body.appendChild(flyingItem);
+
+    setTimeout(() => {
+        flyingItem.style.top  = cartRect.top + 'px';
+        flyingItem.style.left = cartRect.left + 'px';
+        flyingItem.style.opacity = '0';
+        flyingItem.style.transform = 'scale(0.5)';
+    }, 50);
+
+    setTimeout(() => {
+        flyingItem.remove();
+    }, 900);
+}
+
+
+// Header search =====================
+// Header search =====================
+// Header search =====================
+// Header search =====================

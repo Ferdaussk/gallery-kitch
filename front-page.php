@@ -105,19 +105,52 @@ get_header();
                                         </span>
                                     <?php endif; ?>
                                 </div>
-                                <div class="gallery-kitch-menu-rating-info">#1 TOP RATED in Gourmet Food</div>
+                                <div class="gallery-kitch-menu-rating-info">
+                                    <?php
+                                    $deliver_date = get_post_meta( $product->get_id(), '_delivery_date', true );
+                                    if ( $deliver_date ) {
+                                        echo '<div class="gallery-kitch-deliver-date">🚚 ' . esc_html( $deliver_date ) . '</div>';
+                                    }
+                                    ?>
+                                </div>
                                 <?php if ( $product->get_average_rating() > 0 ) : ?>
-                                    <div class="gallery-kitch-menu-rating">
-                                        <?php echo wc_get_rating_html( $product->get_average_rating() ); ?>
-                                        <?php echo esc_html( $product->get_average_rating() ); ?>
-                                        (<?php echo esc_html( $product->get_review_count() ); ?>)
+                                    <div class="gallery-kitch-seller-badge">
+                                    <!-- <div class="gallery-kitch-menu-rating"> -->
+                                        <?php
+                                        $average = $product->get_average_rating();
+                                        $count   = $product->get_review_count();
+                                        ?>
+
+                                        <?php if ( $count > 0 ) : ?>
+                                            <div class="custom-star-rating">
+                                                <?php
+                                                for ( $i = 1; $i <= 5; $i++ ) {
+                                                    if ( $average >= $i ) {
+                                                        echo '<span class="star full">&#9733;</span>';
+                                                    } elseif ( $average > $i - 1 ) {
+                                                        echo '<span class="star half">&#9733;</span>';
+                                                    } else {
+                                                        echo '<span class="star empty">&#9733;</span>';
+                                                    }
+                                                }
+                                                ?>
+                                            </div>
+                                            |
+                                            <span class="rating-number"><?php echo esc_html( number_format( $average, 1 ) ); ?></span>
+                                            <span class="review-count">(<?php echo esc_html( $count ); ?>)</span>
+                                        <?php else : ?>
+                                            <span><?php esc_html_e( 'No reviews yet', 'gallery-kitch' ); ?></span>
+                                        <?php endif; ?>
                                     </div>
                                 <?php endif; ?>
-                                <div class="gallery-kitch-seller-badge">⭐ Star seller | 15K+ sold</div>
-                                <button class="gallery-kitch-add-btn"
-                                        onclick="galleryKitchAddToCart(<?php the_ID(); ?>, event)"
-                                        aria-label="Add <?php the_title(); ?> to cart">
-                                    🛒
+                                <!-- <div class="gallery-kitch-seller-badge">⭐ Star seller | 15K+ sold</div> -->
+                                <!-- <button class="gallery-kitch-add-btn" onclick="galleryKitchAddToCart(<?php // the_ID(); ?>, event)" aria-label="Add <?php the_title(); ?> to cart">Add Cart</button> -->
+                                <button 
+                                    class="gallery-kitch-add-btn"
+                                    data-product-id="<?php the_ID(); ?>"
+                                    onclick="galleryKitchAddToCart(this, event)"
+                                    aria-label="Add Replacement Blender Blade to cart">
+                                    Add Cart
                                 </button>
                             </div>
                         </div>
