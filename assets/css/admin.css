@@ -1,0 +1,421 @@
+
+.wrap h1 {
+    font-size: 28px;
+    font-weight: 600;
+    color: #1d2327;
+    margin-bottom: 30px;
+    padding-bottom: 15px;
+    border-bottom: 3px solid #2271b1;
+}
+
+.wrap h2 {
+    font-size: 20px;
+    font-weight: 600;
+    color: #1d2327;
+    margin-top: 40px;
+    margin-bottom: 10px;
+    padding: 15px 20px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #fff;
+    border-radius: 6px;
+    border-left: 4px solid #5a67d8;
+}
+
+.wrap h2:first-of-type {
+    margin-top: 0;
+}
+
+.wrap form > p {
+    background: #f8f9fa;
+    padding: 12px 20px;
+    margin: 0 0 20px 0;
+    border-radius: 4px;
+    border-left: 3px solid #2271b1;
+    color: #646970;
+    font-size: 14px;
+}
+
+.form-table {
+    margin-top: 0;
+    margin-bottom: 30px;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.form-table th {
+    width: 280px;
+    padding: 18px 20px;
+    font-weight: 600;
+    color: #1d2327;
+    background: #f9fafb;
+    border-bottom: 1px solid #e5e7eb;
+    vertical-align: middle;
+}
+
+.form-table td {
+    padding: 18px 20px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.form-table tr:last-child th,
+.form-table tr:last-child td {
+    border-bottom: none;
+}
+
+.form-table input[type="text"],
+.form-table input[type="email"],
+.form-table input[type="tel"],
+.form-table input[type="url"],
+.form-table input[type="number"],
+.form-table textarea,
+.form-table select {
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    padding: 10px 14px;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    background: #fff;
+}
+
+.form-table input[type="text"]:focus,
+.form-table input[type="email"]:focus,
+.form-table input[type="tel"]:focus,
+.form-table input[type="url"]:focus,
+.form-table input[type="number"]:focus,
+.form-table textarea:focus,
+.form-table select:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    outline: none;
+}
+
+.form-table textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.form-table input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin-right: 8px;
+    cursor: pointer;
+    vertical-align: middle;
+}
+
+.form-table label {
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+    font-size: 14px;
+    color: #1d2327;
+    font-weight: 500;
+}
+
+.form-table p.description {
+    margin: 8px 0 0 0;
+    color: #646970;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.submit {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 2px solid #e5e7eb;
+}
+
+.button-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    color: #fff;
+    padding: 12px 32px;
+    font-size: 15px;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(102, 126, 234, 0.3);
+}
+
+.button-primary:hover {
+    background: linear-gradient(135deg, #5a67d8 0%, #6b4394 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(102, 126, 234, 0.4);
+}
+
+.button-primary:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(102, 126, 234, 0.3);
+}
+
+.updated,
+.notice-success {
+    background: #d1fae5;
+    border-left: 4px solid #10b981;
+    padding: 12px 20px;
+    margin: 20px 0;
+    border-radius: 4px;
+}
+
+.updated p,
+.notice-success p {
+    margin: 0;
+    color: #065f46;
+    font-weight: 500;
+}
+
+.error,
+.notice-error {
+    background: #fee2e2;
+    border-left: 4px solid #ef4444;
+    padding: 12px 20px;
+    margin: 20px 0;
+    border-radius: 4px;
+}
+
+.error p,
+.notice-error p {
+    margin: 0;
+    color: #991b1b;
+    font-weight: 500;
+}
+
+/* TOP BAR */
+.wrap h2:nth-of-type(1) {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    border-left-color: #f59e0b;
+}
+
+/* HEADER */
+.wrap h2:nth-of-type(2) {
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+    border-left-color: #3b82f6;
+}
+
+/* FOOTER */
+.wrap h2:nth-of-type(4) {
+    background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+    border-left-color: #8b5cf6;
+}
+
+@media screen and (max-width: 782px) {
+    .wrap {
+        padding: 20px;
+        margin: 10px;
+    }
+    
+    .form-table th,
+    .form-table td {
+        display: block;
+        width: 100%;
+        padding: 12px 15px;
+    }
+    
+    .form-table th {
+        border-bottom: none;
+        padding-bottom: 8px;
+    }
+    
+    .form-table td {
+        padding-top: 0;
+    }
+    
+    .form-table input[type="text"],
+    .form-table input[type="email"],
+    .form-table input[type="tel"],
+    .form-table input[type="url"],
+    .form-table textarea {
+        width: 100%;
+    }
+}
+
+.gallerykitch-tabs-wrapper {
+    background: #fff;
+    border: 1px solid #ccd0d4;
+    box-shadow: 0 1px 1px rgba(0,0,0,.04);
+    margin: 20px 0;
+}
+
+.gallerykitch-tab-header {
+    display: flex;
+    background: #f6f7f7;
+    border-bottom: 2px solid #0073aa;
+    position: relative;
+    margin: 0;
+    padding: 0;
+}
+
+.gallerykitch-tab-button {
+    flex: 1;
+    padding: 15px 20px;
+    background: transparent;
+    border: none;
+    font-size: 14px;
+    font-weight: 600;
+    color: #555d66;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    outline: none;
+    text-align: center;
+}
+
+.gallerykitch-tab-button:hover {
+    background: #e5e5e5;
+    color: #23282d;
+}
+
+.gallerykitch-tab-button.active {
+    color: #0073aa;
+    background: #fff;
+}
+
+.gallerykitch-tab-button.active::after {
+    content: "";
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: #0073aa;
+    animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+    from {
+        transform: scaleX(0);
+    }
+    to {
+        transform: scaleX(1);
+    }
+}
+
+.gallerykitch-tab-content {
+    padding: 20px;
+}
+
+.gallerykitch-tab-pane {
+    display: none;
+    animation: fadeIn 0.4s ease;
+}
+
+.gallerykitch-tab-pane.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.gallerykitch-tab-pane .form-table {
+    margin-top: 0;
+}
+
+@media (max-width: 782px) {
+    .gallerykitch-tab-button {
+        padding: 12px 10px;
+        font-size: 13px;
+    }
+}
+
+
+
+.nav-tab-wrapper {
+    margin: 0 0 20px 0;
+    border-bottom: 1px solid #ccc;
+}
+
+.nav-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 20px;
+    font-size: 14px;
+}
+
+.nav-tab .dashicons {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+}
+
+.nav-tab-active {
+    background: #f0f0f1;
+    border-bottom-color: #f0f0f1;
+}
+
+.gallerykitch-tab-content {
+    background: #f9f9f9;
+    padding: 25px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    margin-bottom: 20px;
+}
+
+.gallerykitch-settings-section {
+    background: #fff;
+    padding: 20px;
+    border-radius: 4px;
+}
+
+.gallerykitch-settings-section h2 {
+    margin-top: 0;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #0073aa;
+    color: #0073aa;
+    font-size: 18px;
+}
+
+.gallerykitch-settings-section h2:not(:first-child) {
+    margin-top: 40px;
+}
+
+.gallerykitch-settings-section > p {
+    color: #666;
+    font-style: italic;
+    margin-top: -10px;
+    margin-bottom: 20px;
+}
+
+.form-table {
+    background: #fff;
+}
+
+.form-table th {
+    font-weight: 600;
+    color: #1d2327;
+}
+
+.form-table td input[type="text"],
+.form-table td input[type="email"],
+.form-table td input[type="tel"],
+.form-table td input[type="url"],
+.form-table td textarea {
+    width: 100%;
+    max-width: 500px;
+}
+
+.form-table td .description {
+    color: #666;
+    font-size: 13px;
+}
+
+.submit {
+    padding: 0;
+    margin: 0;
+}
+
+.submit .button-primary {
+    padding: 8px 30px;
+    height: auto;
+    font-size: 14px;
+}

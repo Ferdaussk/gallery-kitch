@@ -8,32 +8,78 @@
 
 get_header();
 
+// Get theme settings
+$settings = get_option('gallerykitch_settings', array());
+
+// Hero settings
+$hero_enable = isset($settings['hero_enable']) ? $settings['hero_enable'] : true;
+$hero_title = isset($settings['hero_title']) ? $settings['hero_title'] : 'Welcome to GalleryKitch';
+$hero_subtitle = isset($settings['hero_subtitle']) ? $settings['hero_subtitle'] : 'WHERE CULINARY ART<br>MEETS FINE DINING';
+$hero_description = isset($settings['hero_description']) ? $settings['hero_description'] : 'Experience exquisite flavors crafted by master chefs in an elegant atmosphere';
+$hero_button_text = isset($settings['hero_button_text']) ? $settings['hero_button_text'] : 'EXPLORE MENU →';
+$hero_button_link = isset($settings['hero_button_link']) ? $settings['hero_button_link'] : '#menu';
+
+// Features settings
+$features_enable = isset($settings['features_enable']) ? $settings['features_enable'] : true;
+$feature_1 = isset($settings['feature_1_text']) ? $settings['feature_1_text'] : '✓ Fresh Ingredients Daily';
+$feature_2 = isset($settings['feature_2_text']) ? $settings['feature_2_text'] : '🔒 Safe & Hygienic Kitchen';
+$feature_3 = isset($settings['feature_3_text']) ? $settings['feature_3_text'] : '⚡ Fast Delivery Service';
+$feature_4 = isset($settings['feature_4_text']) ? $settings['feature_4_text'] : '⭐ Award-Winning Chefs';
+
+// Menu section settings
+$menu_enable = isset($settings['menu_section_enable']) ? $settings['menu_section_enable'] : true;
+$menu_title = isset($settings['menu_section_title']) ? $settings['menu_section_title'] : 'Our Signature Menu';
+$menu_subtitle = isset($settings['menu_section_subtitle']) ? $settings['menu_section_subtitle'] : 'Discover our carefully curated selection of culinary masterpieces';
 ?>
+
+<?php if ($hero_enable) : ?>
     <div class="gallery-kitch-hero">
         <div class="gallery-kitch-hero-content">
-            <h1>Welcome to GalleryKitch</h1>
-            <h2>WHERE CULINARY ART<br>MEETS FINE DINING</h2>
-            <p>Experience exquisite flavors crafted by master chefs in an elegant atmosphere</p>
-            <button class="gallery-kitch-hero-btn" onclick="galleryKitchSmoothScroll('menu')">EXPLORE MENU →</button>
+            <h1><?php echo esc_html($hero_title); ?></h1>
+            <h2><?php echo wp_kses_post($hero_subtitle); ?></h2>
+            <p><?php echo esc_html($hero_description); ?></p>
+            <?php if (strpos($hero_button_link, '#') === 0) : ?>
+                <button class="gallery-kitch-hero-btn" onclick="galleryKitchSmoothScroll('<?php echo esc_js(ltrim($hero_button_link, '#')); ?>')">
+                    <?php echo esc_html($hero_button_text); ?>
+                </button>
+            <?php else : ?>
+                <a href="<?php echo esc_url($hero_button_link); ?>" class="gallery-kitch-hero-btn">
+                    <?php echo esc_html($hero_button_text); ?>
+                </a>
+            <?php endif; ?>
         </div>
     </div>
+<?php endif; ?>
 
+<?php if ($features_enable && ($feature_1 || $feature_2 || $feature_3 || $feature_4)) : ?>
     <div class="gallery-kitch-features-bar">
         <div class="gallery-kitch-features-content">
-            <div class="gallery-kitch-feature-item">✓ Fresh Ingredients Daily</div>
-            <div class="gallery-kitch-feature-item">🔒 Safe & Hygienic Kitchen</div>
-            <div class="gallery-kitch-feature-item">⚡ Fast Delivery Service</div>
-            <div class="gallery-kitch-feature-item">⭐ Award-Winning Chefs</div>
+            <?php if (!empty($feature_1)) : ?>
+                <div class="gallery-kitch-feature-item"><?php echo esc_html($feature_1); ?></div>
+            <?php endif; ?>
+            
+            <?php if (!empty($feature_2)) : ?>
+                <div class="gallery-kitch-feature-item"><?php echo esc_html($feature_2); ?></div>
+            <?php endif; ?>
+            
+            <?php if (!empty($feature_3)) : ?>
+                <div class="gallery-kitch-feature-item"><?php echo esc_html($feature_3); ?></div>
+            <?php endif; ?>
+            
+            <?php if (!empty($feature_4)) : ?>
+                <div class="gallery-kitch-feature-item"><?php echo esc_html($feature_4); ?></div>
+            <?php endif; ?>
         </div>
     </div>
+<?php endif; ?>
 
+<?php if ($menu_enable) : ?>
     <div class="gallery-kitch-menu-section" id="menu">
         <div class="gallery-kitch-menu-container">
             <div class="gallery-kitch-section-header">
-                <h2>Our Signature Menu</h2>
-                <p>Discover our carefully curated selection of culinary masterpieces</p>
+                <h2><?php echo esc_html($menu_title); ?></h2>
+                <p><?php echo esc_html($menu_subtitle); ?></p>
             </div>
-
             <!-- Category Carousel -->
             <div class="gallery-kitch-category-carousel">
                 <button class="gallery-kitch-carousel-btn prev" onclick="galleryKitchScrollCarousel(-1)">‹</button>
@@ -230,5 +276,5 @@ get_header();
     </div> -->
 
     <?php
-
+    endif;
 get_footer();

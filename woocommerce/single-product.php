@@ -35,6 +35,16 @@ get_header('shop'); ?>
             <div class="product-main-content">
                 <!-- Left Side: Gallery Thumbnails + Main Image -->
                 <div class="product-images-section">
+                    <div class="product-main-image">
+                        <?php
+                        if (has_post_thumbnail()) {
+                            the_post_thumbnail('large', array('class' => 'main-product-img'));
+                        } else {
+                            echo '<img src="' . wc_placeholder_img_src('large') . '" alt="Placeholder" class="main-product-img" />';
+                        }
+                        ?>
+                        <span class="zoom-icon">🔍</span>
+                    </div>
                     <div class="gallery-thumbnails">
                         <?php
                         $attachment_ids = $product->get_gallery_image_ids();
@@ -58,16 +68,6 @@ get_header('shop'); ?>
                         ?>
                     </div>
 
-                    <div class="product-main-image">
-                        <?php
-                        if (has_post_thumbnail()) {
-                            the_post_thumbnail('large', array('class' => 'main-product-img'));
-                        } else {
-                            echo '<img src="' . wc_placeholder_img_src('large') . '" alt="Placeholder" class="main-product-img" />';
-                        }
-                        ?>
-                        <span class="zoom-icon">🔍</span>
-                    </div>
                 </div>
 
                 <!-- Right Side: Product Info -->
@@ -85,14 +85,14 @@ get_header('shop'); ?>
                         <?php echo $product->get_price_html(); ?>
                     </div>
 
-                    <div class="gallery-kitch-menu-rating-info">
-                        <?php
-                        $deliver_date = get_post_meta( $product->get_id(), '_delivery_date', true );
-                        if ( $deliver_date ) {
+                    <?php
+                    $deliver_date = get_post_meta( $product->get_id(), '_delivery_date', true );
+                    if ( $deliver_date ) {
+                        echo '<div class="gallery-kitch-menu-rating-info gallery-kitch-date-single-delivery">';
                             echo '<div class="gallery-kitch-deliver-date">🚚 ' . esc_html( $deliver_date ) . '</div>';
-                        }
-                        ?>
-                    </div>
+                        echo '</div>';
+                    }
+                    ?>
                     <?php if ( $product->get_average_rating() > 0 ) : ?>
                         <div class="gallery-kitch-seller-badge">
                             <?php

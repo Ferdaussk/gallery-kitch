@@ -204,29 +204,61 @@ do_action( 'woocommerce_before_main_content' );
                                 <?php if ( $product->is_on_sale() ) : ?>
                                     <span class="gallery-kitch-product-price"><?php echo wp_kses_post( wc_price( $product->get_sale_price() ) ); ?></span>
                                     <span class="gallery-kitch-product-old-price"><?php echo wp_kses_post( wc_price( $product->get_regular_price() ) ); ?></span>
+                                    <?php if ( $product->get_total_sales() ) : ?>
+                                        <span class="gallery-kitch-menu-sold">
+                                            <?php echo esc_html( $product->get_total_sales() ); ?>+ sold
+                                        </span>
+                                    <?php endif; ?>
                                 <?php else : ?>
                                     <span class="gallery-kitch-product-price"><?php echo wp_kses_post( wc_price( $product->get_price() ) ); ?></span>
                                 <?php endif; ?>
                             </div>
 
-                            <?php if ( $product->get_average_rating() > 0 ) : ?>
-                            <div class="gallery-kitch-product-rating-wrapper">
-                                <span class="gallery-kitch-product-rating-text">
-                                    <?php echo esc_html( sprintf( __( '★ %s Rating', 'gallery-kitch' ), $product->get_average_rating() ) ); ?>
-                                </span>
-                            </div>
-                            <?php endif; ?>
-
                             <?php
-                            // Get total sales
-                            $total_sales = $product->get_total_sales();
-                            if ( $total_sales > 0 ) :
+                            $deliver_date = get_post_meta( $product->get_id(), '_delivery_date', true );
+                            if ( $deliver_date ) {
+                                echo '<div class="gallery-kitch-menu-rating-info">';
+                                    echo '<div class="gallery-kitch-deliver-date">🚚 ' . esc_html( $deliver_date ) . '</div>';
+                                echo '</div>';
+                            }
                             ?>
-                            <div class="gallery-kitch-product-seller-badge">
-                                <span class="gallery-kitch-product-seller-icon">⭐</span>
-                                <span><?php echo esc_html( sprintf( __( '%s+ sold', 'gallery-kitch' ), number_format( $total_sales ) ) ); ?></span>
-                            </div>
+                            <?php if ( $product->get_average_rating() > 0 ) : ?>
+                                <div class="gallery-kitch-seller-badge">
+                                <!-- <div class="gallery-kitch-menu-rating"> -->
+                                    <?php
+                                    $average = $product->get_average_rating();
+                                    $count   = $product->get_review_count();
+                                    ?>
+
+                                    <?php if ( $count > 0 ) : ?>
+                                        <div class="custom-star-rating">
+                                            <?php
+                                            for ( $i = 1; $i <= 5; $i++ ) {
+                                                if ( $average >= $i ) {
+                                                    echo '<span class="star full">&#9733;</span>';
+                                                } elseif ( $average > $i - 1 ) {
+                                                    echo '<span class="star half">&#9733;</span>';
+                                                } else {
+                                                    echo '<span class="star empty">&#9733;</span>';
+                                                }
+                                            }
+                                            ?>
+                                        </div>
+                                        |
+                                        <span class="rating-number"><?php echo esc_html( number_format( $average, 1 ) ); ?></span>
+                                        <span class="review-count">(<?php echo esc_html( $count ); ?>)</span>
+                                    <?php else : ?>
+                                        <span><?php esc_html_e( 'No reviews yet', 'gallery-kitch' ); ?></span>
+                                    <?php endif; ?>
+                                </div>
                             <?php endif; ?>
+                            <button 
+                                class="gallery-kitch-add-btn"
+                                data-product-id="<?php the_ID(); ?>"
+                                onclick="galleryKitchAddToCart(this, event)"
+                                aria-label="Add Replacement Blender Blade to cart">
+                                Add Cart
+                            </button>
                         </div>
                     </article>
 
@@ -236,186 +268,13 @@ do_action( 'woocommerce_before_main_content' );
 
             woocommerce_product_loop_end();
 
-            do_action( 'woocommerce_after_shop_loop' );
+            // do_action( 'woocommerce_after_shop_loop' );
         } else {
             do_action( 'woocommerce_no_products_found' );
         }
         ?>
     </main>
 </div>
-
-<script>
-    // Price Slider Functionality
-    const priceSlider = document.getElementById('priceSlider');
-    const minPriceInput = document.getElementById('minPrice');
-    const maxPriceInput = document.getElementById('maxPrice');
-    const priceDisplay = document.querySelector('.gallery-kitch-price-value');
-    const currencySymbol = '<?php echo esc_js( get_woocommerce_currency_symbol() ); ?>';
-
-    // Debounce function for price inputs
-    let priceTimeout;
-    function debouncedAutoFilter() {
-        clearTimeout(priceTimeout);
-        priceTimeout = setTimeout(() => {
-            autoApplyFilters();
-        }, 500);
-    }
-
-    function updatePriceDisplay() {
-        const min = minPriceInput.value;
-        const max = maxPriceInput.value;
-        priceDisplay.textContent = `${currencySymbol}${parseInt(min).toLocaleString()} - ${currencySymbol}${parseInt(max).toLocaleString()}`;
-        
-        // Update slider gradient
-        const maxVal = parseInt(priceSlider.max);
-        const percentage = (max / maxVal) * 100;
-        priceSlider.style.background = `linear-gradient(to right, #2c5f2d 0%, #2c5f2d ${percentage}%, #e5e5e5 ${percentage}%, #e5e5e5 100%)`;
-    }
-
-    // Initialize with all products visible
-    function initializeProducts() {
-        const productCards = document.querySelectorAll('.gallery-kitch-product-card');
-        const totalProducts = productCards.length;
-        
-        // Ensure all products are visible initially
-        productCards.forEach(card => {
-            card.classList.remove('gallery-kitch-hidden');
-        });
-        
-        // Initialize results count
-        updateResultsCount(totalProducts);
-    }
-
-    priceSlider.addEventListener('input', function() {
-        maxPriceInput.value = this.value;
-        updatePriceDisplay();
-        debouncedAutoFilter();
-    });
-
-    minPriceInput.addEventListener('input', function() {
-        updatePriceDisplay();
-        debouncedAutoFilter();
-    });
-
-    maxPriceInput.addEventListener('input', function() {
-        priceSlider.value = this.value;
-        updatePriceDisplay();
-        debouncedAutoFilter();
-    });
-
-    // Auto Apply Filters Function
-    function autoApplyFilters() {
-        const filters = {
-            priceRange: {
-                min: parseInt(minPriceInput.value) || 0,
-                max: parseInt(maxPriceInput.value) || 10000
-            },
-            categories: []
-        };
-
-        // Collect selected categories
-        document.querySelectorAll('.gallery-kitch-category-checkbox:checked').forEach(input => {
-            filters.categories.push(input.getAttribute('data-category'));
-        });
-
-        // Filter products
-        filterProducts(filters);
-    }
-
-    // Filter Products Function
-    function filterProducts(filters) {
-        const productCards = document.querySelectorAll('.gallery-kitch-product-card');
-        let visibleCount = 0;
-
-        productCards.forEach(card => {
-            const productPrice = parseFloat(card.getAttribute('data-price')) || 0;
-            const productCategories = card.getAttribute('data-category').split(' ').filter(cat => cat !== '');
-
-            // Check price range
-            const priceMatch = productPrice >= filters.priceRange.min && productPrice <= filters.priceRange.max;
-
-            // Check category
-            let categoryMatch = filters.categories.length === 0;
-            if (!categoryMatch) {
-                categoryMatch = filters.categories.some(cat => productCategories.includes(cat));
-            }
-
-            // Show or hide product
-            if (priceMatch && categoryMatch) {
-                card.classList.remove('gallery-kitch-hidden');
-                visibleCount++;
-            } else {
-                card.classList.add('gallery-kitch-hidden');
-            }
-        });
-
-        // Update results count
-        updateResultsCount(visibleCount);
-    }
-
-    // Update Results Count
-    function updateResultsCount(count) {
-        // Remove existing count/no results
-        const existingCount = document.querySelector('.gallery-kitch-results-count');
-        const existingNoResults = document.querySelector('.gallery-kitch-no-results');
-        if (existingCount) existingCount.remove();
-        if (existingNoResults) existingNoResults.remove();
-
-        const productGrid = document.querySelector('.gallery-kitch-product-grid');
-
-        if (count === 0) {
-            // Show no results message
-            const noResults = document.createElement('div');
-            noResults.className = 'gallery-kitch-no-results';
-            noResults.innerHTML = `
-                <div class="gallery-kitch-no-results-icon">🔍</div>
-                <h3 class="gallery-kitch-no-results-title"><?php esc_html_e( 'No Products Found', 'gallery-kitch' ); ?></h3>
-                <p class="gallery-kitch-no-results-text"><?php esc_html_e( 'Try adjusting your filters to see more results', 'gallery-kitch' ); ?></p>
-            `;
-            productGrid.insertBefore(noResults, productGrid.firstChild);
-        } else {
-            // Show results count
-            const resultsCount = document.createElement('div');
-            resultsCount.className = 'gallery-kitch-results-count';
-            resultsCount.innerHTML = `<?php esc_html_e( 'Showing', 'gallery-kitch' ); ?> <span class="gallery-kitch-results-number">${count}</span> <?php esc_html_e( 'product', 'gallery-kitch' ); ?>${count !== 1 ? 's' : ''}`;
-            productGrid.insertBefore(resultsCount, productGrid.firstChild);
-        }
-    }
-
-    // Reset Filters Function
-    function resetFilters() {
-        const minVal = parseInt(priceSlider.min);
-        const maxVal = parseInt(priceSlider.max);
-        
-        minPriceInput.value = minVal;
-        maxPriceInput.value = maxVal;
-        priceSlider.value = maxVal;
-        updatePriceDisplay();
-
-        // Uncheck all checkboxes
-        document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
-            checkbox.checked = false;
-        });
-
-        // Show all products again
-        initializeProducts();
-    }
-
-    // Initialize auto-filters
-    function initAutoFilters() {
-        document.querySelectorAll('.gallery-kitch-category-checkbox').forEach(checkbox => {
-            checkbox.addEventListener('change', autoApplyFilters);
-        });
-    }
-
-    // Initialize on page load
-    document.addEventListener('DOMContentLoaded', function() {
-        updatePriceDisplay();
-        initAutoFilters();
-        initializeProducts(); // This ensures all products show on load
-    });
-</script>
-
 <?php
 do_action( 'woocommerce_after_main_content' );
 get_footer( 'shop' );

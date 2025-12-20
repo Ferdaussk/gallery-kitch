@@ -1,8 +1,8 @@
 /*
 Theme Name: GalleryKitch
-Theme URI: https://gallerykitch.com/gallerykitch
-Author: GalleryKitch
-Author URI: https://gallerykitch.com
+Theme URI: https://devszon.com/gallerykitch
+Author: DevsZon
+Author URI: https://devszon.com
 Description: Modern, clean, and fast eCommerce WordPress theme with Elementor and WooCommerce support
 Version: 1.0.0
 License: GPL v2 or later
@@ -31,4 +31,37 @@ body {
     pointer-events: none;
     font-size: 22px;
     transition: all 0.8s ease-in-out;
+}
+.gallery-kitch-search-results {
+    position: absolute;
+    width: 100%;
+    background: #fff;
+    border: 1px solid #ddd;
+    display: none;
+    z-index: 999;
+    max-height: 320px;
+    overflow-y: auto;
+}
+
+.gallery-kitch-search-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.gallery-kitch-search-list li a {
+    display: block;
+    padding: 10px 14px;
+    text-decoration: none;
+    color: #333;
+}
+
+.gallery-kitch-search-list li a:hover {
+    background: #f5f5f5;
+}
+
+.search-loading,
+.no-result {
+    padding: 12px;
+    text-align: center;
 }

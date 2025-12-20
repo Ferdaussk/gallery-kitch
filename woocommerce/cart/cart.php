@@ -130,9 +130,9 @@ do_action( 'woocommerce_before_cart' );
                     <?php wc_cart_totals_order_total_html(); ?>
 
                     <div class="cart-actions">
-                        <button type="submit" class="button" name="update_cart" value="Update cart">
+                        <!-- <button type="submit" class="button" name="update_cart" value="Update cart">
                             Update Cart
-                        </button>
+                        </button> -->
 
                         <a href="<?php echo esc_url( wc_get_checkout_url() ); ?>" class="button alt">
                             Proceed to Checkout

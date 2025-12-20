@@ -1,17 +1,14 @@
-// ======================
-// Global state (Menu only)
+
 let galleryKitchCurrentFilter = 'featured';
 let galleryKitchItemsVisible = 15; // Initial visible items
 let galleryKitchItemsPerLoad = 5;  // Load more per click
 
-// ======================
 // Initialize
 document.addEventListener('DOMContentLoaded', () => {
     galleryKitchInitializeMenu();
     galleryKitchInitializeCarousel();
 });
 
-// ======================
 // Menu initialization
 function galleryKitchInitializeMenu() {
     const cards = document.querySelectorAll('.gallery-kitch-menu-card');
@@ -34,7 +31,6 @@ function galleryKitchToggleMenu() {
     }
 }
 
-// ======================
 // Category Filter
 function galleryKitchFilterCategory(category, event) {
     galleryKitchCurrentFilter = category;
@@ -53,7 +49,7 @@ function galleryKitchFilterCategory(category, event) {
     cards.forEach(card => {
         const categories = card.dataset.categories.split(',');
 
-        if (category === 'featured' || categories.includes(category)) {
+        if (category === 'all' || categories.includes(category)) {
             card.style.display = 'block';
             card.style.opacity = '1';
             card.style.transform = 'scale(1)';
@@ -65,7 +61,6 @@ function galleryKitchFilterCategory(category, event) {
     galleryKitchResetViewMore();
 }
 
-// ======================
 // View More Reset
 function galleryKitchResetViewMore() {
     galleryKitchItemsVisible = 15;
@@ -87,7 +82,6 @@ function galleryKitchResetViewMore() {
     updateViewMoreButton();
 }
 
-// ======================
 // Load More
 function galleryKitchViewMore() {
     const cards = document.querySelectorAll(
@@ -106,7 +100,6 @@ function galleryKitchViewMore() {
     updateViewMoreButton();
 }
 
-// ======================
 // View More Button
 function updateViewMoreButton() {
     const btn = document.querySelector('.gallery-kitch-view-more-btn');
@@ -124,7 +117,6 @@ function updateViewMoreButton() {
     }
 }
 
-// ======================
 // Category Carousel
 function galleryKitchInitializeCarousel() {
     const carousel = document.getElementById('galleryKitchCategoryCarousel');
@@ -133,7 +125,6 @@ function galleryKitchInitializeCarousel() {
     galleryKitchUpdateCarouselButtons();
     carousel.addEventListener('scroll', galleryKitchUpdateCarouselButtons);
 
-    // Drag support
     let isDragging = false;
     let startX, scrollLeft;
 
@@ -154,7 +145,6 @@ function galleryKitchInitializeCarousel() {
     });
 }
 
-// ======================
 // Carousel Scroll Buttons
 function galleryKitchScrollCarousel(direction) {
     const carousel = document.getElementById('galleryKitchCategoryCarousel');
@@ -176,7 +166,6 @@ function galleryKitchUpdateCarouselButtons() {
 
 // Single Product =====================
 jQuery(document).ready(function($) {
-    // Gallery thumbnail click
     $('.gallery-thumb').on('click', function() {
         $('.gallery-thumb').removeClass('active');
         $(this).addClass('active');
@@ -189,39 +178,46 @@ jQuery(document).ready(function($) {
         });
     });
     
-    // Zoom functionality
     $('.zoom-icon').on('click', function() {
         var imgSrc = $('.main-product-img').attr('src');
-        // Add your lightbox/zoom functionality here
         alert('Zoom functionality - integrate with your preferred lightbox plugin');
     });
 });
 
 
 // Shop page =====================
-// Price Slider Functionality
 const priceSlider = document.getElementById('priceSlider');
 const minPriceInput = document.getElementById('minPrice');
 const maxPriceInput = document.getElementById('maxPrice');
 const priceDisplay = document.querySelector('.gallery-kitch-price-value');
+const currencySymbol = gallery_kitch_ajax.currency_symbol || '$';
 
-// Debounce function for price inputs
 let priceTimeout;
 function debouncedAutoFilter() {
     clearTimeout(priceTimeout);
     priceTimeout = setTimeout(() => {
         autoApplyFilters();
-    }, 500); // Wait 500ms after user stops typing
+    }, 500);
 }
 
 function updatePriceDisplay() {
     const min = minPriceInput.value;
     const max = maxPriceInput.value;
-    priceDisplay.textContent = `BDT ${parseInt(min).toLocaleString()} - BDT ${parseInt(max).toLocaleString()}`;
+    priceDisplay.textContent = `${currencySymbol}${parseInt(min).toLocaleString()} - ${currencySymbol}${parseInt(max).toLocaleString()}`;
     
-    // Update slider gradient
-    const percentage = (max / 10000) * 100;
+    const maxVal = parseInt(priceSlider.max);
+    const percentage = (max / maxVal) * 100;
     priceSlider.style.background = `linear-gradient(to right, #2c5f2d 0%, #2c5f2d ${percentage}%, #e5e5e5 ${percentage}%, #e5e5e5 100%)`;
+}
+
+// Initialize with all products visible
+function initializeProducts() {
+    const productCards = document.querySelectorAll('.gallery-kitch-product-card');
+    const totalProducts = productCards.length;
+    productCards.forEach(card => {
+        card.classList.remove('gallery-kitch-hidden');
+    });
+    updateResultsCount(totalProducts);
 }
 
 priceSlider.addEventListener('input', function() {
@@ -251,15 +247,10 @@ function autoApplyFilters() {
         categories: []
     };
 
-    // Collect selected categories
     document.querySelectorAll('.gallery-kitch-category-checkbox:checked').forEach(input => {
-        filters.categories.push(input.id);
+        filters.categories.push(input.getAttribute('data-category'));
     });
 
-    console.log('Auto-Applied Filters:', filters);
-    console.log('Selected Categories:', filters.categories);
-    
-    // Filter products
     filterProducts(filters);
 }
 
@@ -269,16 +260,16 @@ function filterProducts(filters) {
     let visibleCount = 0;
 
     productCards.forEach(card => {
-        const productPrice = parseInt(card.getAttribute('data-price')) || 0;
-        const productCategory = card.getAttribute('data-category');
+        const productPrice = parseFloat(card.getAttribute('data-price')) || 0;
+        const productCategories = card.getAttribute('data-category').split(' ').filter(cat => cat !== '');
 
-        // Check price range
         const priceMatch = productPrice >= filters.priceRange.min && productPrice <= filters.priceRange.max;
 
-        // Check category
-        const categoryMatch = filters.categories.length === 0 || filters.categories.includes(productCategory);
+        let categoryMatch = filters.categories.length === 0;
+        if (!categoryMatch) {
+            categoryMatch = filters.categories.some(cat => productCategories.includes(cat));
+        }
 
-        // Show or hide product
         if (priceMatch && categoryMatch) {
             card.classList.remove('gallery-kitch-hidden');
             visibleCount++;
@@ -287,15 +278,11 @@ function filterProducts(filters) {
         }
     });
 
-    // Update or create results count display
     updateResultsCount(visibleCount);
-
-    console.log(`Showing ${visibleCount} products`);
 }
 
 // Update Results Count
 function updateResultsCount(count) {
-    // Remove existing count/no results
     const existingCount = document.querySelector('.gallery-kitch-results-count');
     const existingNoResults = document.querySelector('.gallery-kitch-no-results');
     if (existingCount) existingCount.remove();
@@ -304,7 +291,6 @@ function updateResultsCount(count) {
     const productGrid = document.querySelector('.gallery-kitch-product-grid');
 
     if (count === 0) {
-        // Show no results message
         const noResults = document.createElement('div');
         noResults.className = 'gallery-kitch-no-results';
         noResults.innerHTML = `
@@ -314,7 +300,6 @@ function updateResultsCount(count) {
         `;
         productGrid.insertBefore(noResults, productGrid.firstChild);
     } else {
-        // Show results count
         const resultsCount = document.createElement('div');
         resultsCount.className = 'gallery-kitch-results-count';
         resultsCount.innerHTML = `Showing <span class="gallery-kitch-results-number">${count}</span> product${count !== 1 ? 's' : ''}`;
@@ -324,96 +309,78 @@ function updateResultsCount(count) {
 
 // Reset Filters Function
 function resetFilters() {
-    // Reset price range
-    minPriceInput.value = 0;
-    maxPriceInput.value = 8500;
-    priceSlider.value = 8500;
+    const minVal = parseInt(priceSlider.min);
+    const maxVal = parseInt(priceSlider.max);
+    
+    minPriceInput.value = minVal;
+    maxPriceInput.value = maxVal;
+    priceSlider.value = maxVal;
     updatePriceDisplay();
 
-    // Uncheck all checkboxes
     document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
         checkbox.checked = false;
     });
 
-    console.log('Filters reset');
-    autoApplyFilters();
+    initializeProducts();
 }
 
-// Add event listeners to all filter inputs for auto-apply
+// Initialize auto-filters
 function initAutoFilters() {
-    // Categories - attach event listeners
     document.querySelectorAll('.gallery-kitch-category-checkbox').forEach(checkbox => {
-        checkbox.addEventListener('change', function() {
-            console.log('Checkbox changed:', this.id, 'Checked:', this.checked);
-            autoApplyFilters();
-        });
+        checkbox.addEventListener('change', autoApplyFilters);
     });
-    
-    console.log('Auto-filters initialized. Found', document.querySelectorAll('.gallery-kitch-category-checkbox').length, 'category checkboxes');
 }
 
-// Initialize
-updatePriceDisplay();
-initAutoFilters();
-
+// Initialize on page load
+document.addEventListener('DOMContentLoaded', function() {
+    updatePriceDisplay();
+    initAutoFilters();
+    initializeProducts();
+});
 
 
 // Header search =====================
-jQuery(document).ready(function($){
-    $('.gallery-kitch-search-btn').on('click', function(e){
-        e.preventDefault();
-        let query = $('#galleryKitchSearchInput').val();
+jQuery(document).ready(function ($) {
 
-        $.post(galleryKitchSearch.ajax_url, {
-            action: 'gallery_kitch_search',
-            query: query
-        }, function(response){
-            // You can append results to a div, e.g.,
-            $('.gallery-kitch-search-results').html(response);
-        });
+    let typingTimer;
+    const delay = 300;
+
+    $('#galleryKitchSearchInput').on('keyup', function () {
+        clearTimeout(typingTimer);
+
+        let keyword = $(this).val();
+
+        typingTimer = setTimeout(function () {
+
+            if (keyword.length < 2) {
+                $('#galleryKitchSearchResults').empty().hide();
+                return;
+            }
+
+            $.ajax({
+                url: gallery_kitch_ajax.ajax_url,
+                type: 'POST',
+                data: {
+                    action: 'gallery_kitch_live_search',
+                    keyword: keyword
+                },
+                beforeSend: function () {
+                    $('#galleryKitchSearchResults')
+                        .html('<div class="search-loading">Searching...</div>')
+                        .show();
+                },
+                success: function (response) {
+                    $('#galleryKitchSearchResults').html(response).show();
+                }
+            });
+
+        }, delay);
     });
+
 });
 
+
 // Front page product add to cart btn =====================
-// function galleryKitchAddToCart(button, event) {
-//     event.preventDefault();
-
-//     // If already added, go to cart
-//     if (button.classList.contains('added')) {
-//         window.location.href = gallery_kitch_ajax.cart_url;
-//         return;
-//     }
-
-//     const productId = button.getAttribute('data-product-id');
-
-//     button.disabled = true;
-//     button.innerText = 'Adding...';
-
-//     jQuery.ajax({
-//         url: gallery_kitch_ajax.ajax_url,
-//         type: 'POST',
-//         data: {
-//             action: 'gallery_kitch_add_to_cart',
-//             product_id: productId
-//         },
-//         success: function (response) {
-//             if (response.success) {
-//                 button.classList.add('added');
-//                 button.innerText = 'View Cart';
-//             } else {
-//                 button.innerText = 'Add Cart';
-//                 alert('Failed to add product');
-//             }
-//         },
-//         error: function () {
-//             button.innerText = 'Add Cart';
-//             alert('Something went wrong');
-//         },
-//         complete: function () {
-//             button.disabled = false;
-//         }
-//     });
-// }
 function galleryKitchAddToCart(button, event) {
     event.preventDefault();
 
@@ -436,15 +403,9 @@ function galleryKitchAddToCart(button, event) {
         },
         success: function (response) {
             if (response.success) {
-
-                // 🔥 Fly animation
                 galleryKitchFlyToCart(button);
-
-                // ✅ Button update
                 button.classList.add('added');
                 button.innerText = 'View Cart';
-
-                // 🔄 Update cart count
                 jQuery.get(
                     gallery_kitch_ajax.cart_fragment_url,
                     function (data) {
